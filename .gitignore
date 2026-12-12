@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Node nur fuer die Helfer in tools/
+node_modules/
+package-lock.json
+
+# Datenordner der lokalen Ersatz-Datenbank (tools/serve.mjs)
+tools/.pglite-daten/
+
+# Bildschirmfotos und Protokolle der Durchlaeufe
+shot-*.png
+*.out
+
+# LaTeX-Nebenprodukte
+*.aux
+*.log
+*.synctex.gz

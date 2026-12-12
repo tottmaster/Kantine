@@ -1,0 +1,232 @@
+/* Kantine-Datenpflege – Optik nah am Apple Human Interface Guideline.
+   System-Schrift, transluzente Ebenen, weiche Schatten, abgerundete Ecken. */
+
+:root {
+  --bg: #f6f6f8;
+  --chrome: rgba(246, 246, 248, .82);
+  --panel: #ffffff;
+  --line: rgba(0, 0, 0, .09);
+  --line-strong: rgba(0, 0, 0, .16);
+  --text: #1d1d1f;
+  --text-2: #6e6e73;
+  --accent: #0071e3;
+  --accent-soft: rgba(0, 113, 227, .12);
+  --danger: #d70015;
+  --ok: #248a3d;
+  --radius: 10px;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .06), 0 12px 32px rgba(0, 0, 0, .10);
+  font-size: 14px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  color: var(--text);
+  background: var(--bg);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI",
+               Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+}
+
+.window { display: flex; flex-direction: column; height: 100vh; }
+
+/* ---------------------------------------------------------------- Kopf */
+.titlebar {
+  display: flex; align-items: center; gap: 14px;
+  padding: 10px 16px;
+  background: var(--chrome);
+  backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid var(--line);
+}
+.lights { display: flex; gap: 7px; }
+.light { width: 11px; height: 11px; border-radius: 50%; display: block; }
+.light.red { background: #ff5f57; } .light.yellow { background: #febc2e; }
+.light.green { background: #28c840; }
+.title { font-weight: 600; letter-spacing: .01em; }
+.titlebar-actions { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.badge {
+  font-size: 12px; color: var(--text-2); background: rgba(0, 0, 0, .05);
+  padding: 4px 10px; border-radius: 999px; max-width: 46ch;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.badge.err { color: var(--danger); background: rgba(215, 0, 21, .10); }
+
+/* ------------------------------------------------------------- Korpus */
+.body { display: flex; flex: 1; min-height: 0; }
+
+.sidebar {
+  width: 246px; flex: none; display: flex; flex-direction: column;
+  background: rgba(238, 238, 241, .72);
+  backdrop-filter: saturate(180%) blur(20px);
+  border-right: 1px solid var(--line);
+}
+.side-search { padding: 12px 12px 6px; }
+.side-scroll { flex: 1; overflow: auto; padding: 4px 8px 12px; }
+.side-footer { padding: 8px 14px; border-top: 1px solid var(--line); font-size: 12px; }
+
+.group-title {
+  font-size: 11px; text-transform: uppercase; letter-spacing: .07em;
+  color: var(--text-2); padding: 12px 8px 4px; font-weight: 600;
+}
+.nav { display: flex; flex-direction: column; gap: 1px; }
+.nav button {
+  display: flex; align-items: center; gap: 8px; width: 100%;
+  border: 0; background: transparent; color: var(--text);
+  font: inherit; text-align: left; padding: 6px 10px; border-radius: 7px;
+  cursor: pointer;
+}
+.nav button:hover { background: rgba(0, 0, 0, .05); }
+.nav button.active { background: var(--accent); color: #fff; }
+.nav .n { margin-left: auto; font-size: 11px; color: var(--text-2); }
+.nav button.active .n { color: rgba(255, 255, 255, .8); }
+
+.content { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+/* Das Detail-Panel liegt rechts ueber der Flaeche. Damit Werkzeugleiste und
+   Raster dadurch nicht verdeckt werden, rueckt die Flaeche nach links. */
+.window:has(.sheet:not(.hidden)) .content { padding-right: min(560px, 92vw); }
+
+.toolbar {
+  display: flex; align-items: flex-end; gap: 16px;
+  padding: 14px 20px 12px; border-bottom: 1px solid var(--line);
+  background: var(--panel);
+}
+.crumb h1 { margin: 0; font-size: 20px; font-weight: 600; letter-spacing: .01em; }
+.meta { font-size: 12px; color: var(--text-2); margin-top: 3px; max-width: 90ch; }
+.toolbar-right { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+
+input[type="search"], input[type="text"], input[type="number"],
+input[type="date"], select, textarea {
+  font: inherit; color: var(--text); background: #fff;
+  border: 1px solid var(--line-strong); border-radius: 8px; padding: 6px 9px;
+}
+input[type="search"] { width: 220px; }
+input:focus-visible, select:focus-visible, textarea:focus-visible,
+.btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+.btn {
+  font: inherit; border: 1px solid var(--line-strong); background: #fff;
+  color: var(--text); padding: 6px 13px; border-radius: 8px; cursor: pointer;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, .04);
+}
+.btn:hover { background: #f2f2f4; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn.primary:hover { background: #0077ed; }
+.btn.danger { color: var(--danger); }
+.btn.danger:hover { background: rgba(215, 0, 21, .08); }
+.btn.ghost { background: transparent; border-color: transparent; box-shadow: none; }
+.btn.ghost:hover { background: rgba(0, 0, 0, .06); }
+.btn.icon { padding: 4px 8px; }
+
+/* --------------------------------------------------------------- Raster */
+.grid-wrap { flex: 1; overflow: auto; background: var(--panel); }
+table.grid { border-collapse: separate; border-spacing: 0; width: 100%; }
+.grid th, .grid td {
+  padding: 7px 12px; border-bottom: 1px solid var(--line);
+  white-space: nowrap; vertical-align: middle;
+}
+.grid th {
+  position: sticky; top: 0; z-index: 2; text-align: left;
+  background: rgba(252, 252, 253, .96); backdrop-filter: blur(8px);
+  font-size: 12px; font-weight: 600; color: var(--text-2);
+  border-bottom: 1px solid var(--line-strong); cursor: pointer;
+}
+.grid th .key { color: var(--accent); margin-left: 5px; font-size: 10px; }
+.grid th .typ { font-weight: 400; opacity: .7; margin-left: 5px; }
+.grid tbody tr:hover { background: var(--accent-soft); cursor: pointer; }
+.grid td.num { text-align: right; }
+.grid td.null { color: #a1a1a6; }
+.grid td.long { max-width: 32ch; overflow: hidden; text-overflow: ellipsis; }
+.empty { padding: 40px 20px; color: var(--text-2); text-align: center; }
+
+.statusbar {
+  display: flex; gap: 16px; padding: 7px 20px; font-size: 12px;
+  border-top: 1px solid var(--line); background: var(--chrome);
+}
+.muted { color: var(--text-2); }
+.grow { flex: 1; }
+.hidden { display: none !important; }
+
+/* ------------------------------------------------------------- Detail */
+.sheet {
+  position: fixed; top: 0; right: 0; bottom: 0; width: min(560px, 92vw);
+  background: var(--panel); border-left: 1px solid var(--line-strong);
+  box-shadow: var(--shadow); display: flex; flex-direction: column;
+  animation: slide .18s ease-out;
+}
+@keyframes slide { from { transform: translateX(24px); opacity: .4; } }
+.sheet-head {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 16px 18px 12px; border-bottom: 1px solid var(--line);
+}
+.sheet-kicker { font-size: 11px; text-transform: uppercase; letter-spacing: .07em; color: var(--text-2); }
+.sheet-title { font-size: 18px; font-weight: 600; margin-top: 2px; }
+.sheet-body { flex: 1; overflow: auto; padding: 14px 18px; }
+.sheet-foot {
+  display: flex; gap: 8px; align-items: center;
+  padding: 12px 18px; border-top: 1px solid var(--line);
+  background: var(--chrome);
+}
+.field { margin-bottom: 14px; }
+.field label { display: block; font-size: 12px; color: var(--text-2); margin-bottom: 4px; }
+.field .req { color: var(--danger); }
+.field input, .field select, .field textarea { width: 100%; }
+.field textarea { min-height: 62px; resize: vertical; }
+.hint { font-size: 11px; color: var(--text-2); margin-top: 3px; }
+.hinweis {
+  font-size: 12px; margin: 0 0 12px; padding: 8px 10px; border-radius: 8px;
+  background: rgba(199, 122, 10, .10); color: #6a4406;
+  border: 1px solid rgba(199, 122, 10, .22);
+}
+.section { margin: 18px 0 8px; font-size: 12px; font-weight: 600; color: var(--text-2); }
+.kv { font-size: 12px; background: #fafafc; border: 1px solid var(--line);
+      border-radius: 8px; padding: 10px 12px; }
+.kv code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; }
+.child-block { margin-top: 10px; }
+.child-block h4 { margin: 0 0 4px; font-size: 12px; }
+table.mini { width: 100%; border-collapse: collapse; font-size: 11px; }
+table.mini td, table.mini th { border-bottom: 1px solid var(--line); padding: 3px 6px; text-align: left; }
+
+.alert {
+  border-radius: 8px; padding: 9px 11px; font-size: 12px; margin-bottom: 12px;
+  background: rgba(215, 0, 21, .08); color: #8b0009; border: 1px solid rgba(215, 0, 21, .25);
+}
+.alert.ok { background: rgba(36, 138, 61, .10); color: #14612a; border-color: rgba(36, 138, 61, .25); }
+
+/* ------------------------------------------------------- Konsole, Toast */
+.fab {
+  position: fixed; right: 22px; bottom: 42px;
+  background: var(--accent); color: #fff; border-radius: 999px;
+  padding: 10px 16px; font-size: 12px; font-weight: 600; cursor: pointer;
+  box-shadow: var(--shadow);
+}
+.console {
+  position: fixed; left: 258px; right: 16px; bottom: 34px; height: 46vh;
+  background: var(--panel); border: 1px solid var(--line-strong);
+  border-radius: var(--radius); box-shadow: var(--shadow);
+  display: flex; flex-direction: column; overflow: hidden;
+}
+.console-head { display: flex; gap: 10px; align-items: center; padding: 10px 12px;
+                border-bottom: 1px solid var(--line); }
+#sql-input {
+  flex: none; height: 108px; margin: 10px 12px; border-radius: 8px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px;
+  resize: vertical;
+}
+.console-result { flex: 1; overflow: auto; padding: 0 12px 12px; }
+/* Konsole und Detail-Panel nicht uebereinander legen. */
+.window:has(.sheet:not(.hidden)) .console { right: calc(min(560px, 92vw) + 16px); }
+
+.toasts {
+  position: fixed; left: 18px; bottom: 46px; display: flex; flex-direction: column;
+  gap: 8px; z-index: 50; pointer-events: none;
+}
+.toast {
+  background: rgba(28, 28, 30, .92); color: #f5f5f7; border-radius: 10px;
+  padding: 10px 14px; font-size: 12px; max-width: 44ch; box-shadow: var(--shadow);
+  animation: slide .18s ease-out;
+}
+.toast.bad { background: rgba(140, 0, 10, .94); }
+.toast.good { background: rgba(20, 97, 42, .94); }
+.toast b { display: block; margin-bottom: 2px; }

@@ -1,0 +1,243 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[ngerman]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[left=1.8cm,right=1.8cm,top=2cm,bottom=2cm]{geometry}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{ragged2e}
+\usepackage[table]{xcolor}
+
+% ------------------------------------------------------------------
+% Layout der Tabellen
+% ------------------------------------------------------------------
+\setlength{\parindent}{0pt}
+\setlength{\LTpre}{0pt}
+\setlength{\LTpost}{0pt}
+\renewcommand{\arraystretch}{1.25}
+\setlength{\tabcolsep}{5pt}
+\definecolor{kopfgrau}{gray}{0.88}
+
+% Spaltentypen: linksbündig mit fester Breite, ohne hässliche Silbentrennung-Probleme
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+
+% Spaltenbreiten (Gesamtbreite ca. 17,4 cm)
+\newcommand{\wEntity}{3.2cm}
+\newcommand{\wEDesc}{4.0cm}
+\newcommand{\wAttr}{3.2cm}
+\newcommand{\wADesc}{5.7cm}
+
+% ------------------------------------------------------------------
+% Eingabe-Makros (hier musst du später nur Zeilen kopieren/ändern)
+%
+%   \entity{Entitytyp}{Beschreibung}{Attribut}{Attributbeschreibung}
+%       -> beginnt einen NEUEN Entitytyp (mit Trennlinie davor)
+%   \attr{Attribut}{Attributbeschreibung}
+%       -> weiteres Attribut zum zuletzt genannten Entitytyp
+%   \rel{Relationshiptyp}{Beschreibung}
+%       -> Zeile in der Relationshiptyp-Tabelle
+% ------------------------------------------------------------------
+\newcommand{\entity}[4]{\midrule #1 & #2 & #3 & #4 \\}
+\newcommand{\attr}[2]{ & & #1 & #2 \\}
+\newcommand{\rel}[2]{\midrule #1 & #2 \\}
+
+\begin{document}
+
+% ==================================================================
+\section*{Entitytypen und Attribute}
+
+\begin{longtable}{@{}L{\wEntity} L{\wEDesc} L{\wAttr} L{\wADesc}@{}}
+\toprule
+\rowcolor{kopfgrau}
+\textbf{Bezeichnung Entitytyp} & \textbf{Beschreibung} &
+\textbf{Zugehörige Attribute} & \textbf{Attributbeschreibung} \\
+\midrule
+\endfirsthead
+
+\toprule
+\rowcolor{kopfgrau}
+\textbf{Bezeichnung Entitytyp} & \textbf{Beschreibung} &
+\textbf{Zugehörige Attribute} & \textbf{Attributbeschreibung} \\
+\midrule
+\endhead
+
+\midrule
+\multicolumn{4}{r}{\small\emph{Fortsetzung auf der nächsten Seite}} \\
+\endfoot
+
+\bottomrule
+\endlastfoot
+
+% --- Kantinenbetreiber ---
+\entity{Kantinenbetreiber}{}
+  {UmsatzSteuerID}{Eindeutige Umsatzsteier-Identifikationsnummer des Kantinenbetreibers}
+\attr{Name}{Name des Kantinenbetreibers}
+
+% --- Angestellte ---
+\entity{Angestellte}
+  {Eine natürliche Person, die bei dem Kantinenbetreiber unter Arbeitsvertrag angestellt und im IT-System erfasst ist}
+  {PersNr}{Eindeutige Personalnummer des Angestellten}
+\attr{Name}{Nachname des Angestellten}
+\attr{Vorname}{Vorname des Angestellten}
+\attr{Geschlecht}{Geschlecht mit dem der Angestellte erfasst ist; mögliche Werte: „männlich“, „weiblich“, „divers“}
+\attr{Einstellungsdatum}{Datum, an dem das Arbeitsverhältnis des Angestellten mit dem Kantinenbetreiber beginnt}
+\attr{Entlassungsdatum}{Datum, an dem das Arbeitsverhältnis des Angestellten mit dem Kantinenbetreiber endet}
+\attr{Qualifikation}{Fachliche Qualifikation des Agestellten; mögliche Werte: „Koch“, „Küchenhilfe“, „Essensausteiler“, „Kassierer“, „Personalsachbearbeiter“, „Einkäufer“, „Buchhalter“}
+
+% --- Verfügbarkeit ---
+\entity{Verfügbarkeit}
+  {Verfügbarkeiteinheit des Angestellten, an denen dieser arbeiten kann}
+  {Plan\_ID}{Eindeutige Identifikationsnummer des Einsatzplanes}
+\attr{StartAbwesend}{Datum, an dem die Abwesenheit des Angestellten beginnt}
+\attr{EndeAbwesend}{Datum, an dem die Abwesenheit des Angestellten endet}
+\attr{Abwesenheitsgrund}{Textuelle Beschreibung für den Grund der Abwesenheit}
+
+% --- Wochentag ---
+\entity{Wochentag}{}
+  {WochentagName}{Eindeutiger Name des Wochentages; mögliche Werte: „Montag“, „Dienstag“, „Mittwoch“, „Donnerstag“, „Freitag“, „Samstag“, „Sonntag“}
+
+% --- Abteilungsleiter ---
+\entity{Abteilungsleiter}{Leiter einer Abteilung des Kantinenbetreibers}{}{}
+
+% --- Abteilung ---
+\entity{Abteilung}
+  {Strukturierte Unterteilung des Kantinenbetreibers in ihre Funktion}
+  {Abteilungskennung}{Eindeutige Kennzeichnung der Abteilung}
+\attr{textBeschreibung}{Textuelle Beschreibung der Abteilung}
+\attr{Abteilungsname}{Name der Abteilung}
+
+% --- Verwaltung ---
+\entity{Verwaltung}{}{}{}
+
+% --- Abteilungsfunktion ---
+\entity{Abteilungsfunktion}
+  {Bezeichnung der zentralen Funktion der jeweiligen Abteilung}
+  {FunktionsNr}{Eindeutige Identifikationsnummer der Abteilungsfunktion}
+
+% --- Filiale ---
+\entity{Filiale}{}
+  {PLZ}{Postleitzahl des Ortes, an dem die Filiale ihren Standort hat}
+\attr{Ort}{Name des Ortes, an dem die Filiale ihren Standort hat}
+\attr{Straße}{Name der Straße, an dem die Filiale ihren Standort hat}
+\attr{HausNr}{Hausnummer der Filiale}
+\attr{Anzahl Plätze}{Anzahl der Plätze für die Gäste der Kantine}
+
+% --- Speise ---
+\entity{Speise}{}
+  {Bezeichnung}{Eindeutige Bezeichnung der Speise}
+\attr{Verkaufspreis}{Preis der Speise in Euro, die beim Verkauf angegeben ist}
+\attr{Beschreibung}{Textuelle Beschreibung der Speise}
+
+% --- Menü ---
+\entity{Menü}{Eine Zusammenstellung aus mehreren Gerichten}{}{}
+
+% --- Gericht ---
+\entity{Gericht}
+  {Eine aus Lebensmitteln zubereitete Mahlzeit}
+  {Mengenangabe je Portion}{}
+\attr{Beschreibung für Zubereitung}{Textuelle Anleitung wie das Gericht mit den Zutaten zubereitet wird}
+\attr{Zubereitungszeit}{Zeitliche Dauer der Zubereitung in Minuten}
+
+% --- Kategorie ---
+\entity{Kategorie}
+  {Gliederungseinheit für das jeweilige Gericht}
+  {Name}{Name der Kategorie}
+\attr{Beschreibung}{Textuelle Beschreibung der Kategorie}
+
+% --- Zutaten ---
+\entity{Zutaten}
+  {Ein Lebensmittel, das als Teil eines Gerichtes herhält}
+  {Bezeichnung}{Eindeutiger Name der Zutat}
+\attr{Beschreibungstext}{Textuelle Beschreibung der Zutat}
+\attr{Einkaufspreis}{Preis in Euro für den Erwerb der Zutat}
+\attr{Beschreibung für Zubereitung}{Textuelle Anleitung wie die Zutat hergestellt wird}
+\attr{ZubereitungsZeit}{Zeitliche Dauer der Herstellung in Minuten}
+
+% --- SpeiseplanElement ---
+\entity{SpeiseplanElement}{}
+  {Element\_ID}{Eindeutige Identifikationsnummer des SpeiseplanElements}
+\attr{Portionen}{Anzahl der geplanten Portionen je Speise}
+\attr{Datum}{Datum, an dem die Speise angeboten wird}
+
+% --- Musterspeiseplan ---
+\entity{Musterspeiseplan}
+  {Muster-Vorlage bei der Plannung des Speiseplans}
+  {Bezeichnung}{Eindeutige Bezeichnung des Musterspeiseplans}
+\attr{Beschreibung}{Textuelle Beschreibung des Musterspeiseplans}
+
+% --- Rechnung ---
+\entity{Rechnung}
+  {Ein Dokument das die zu bezahlenden Speisen erfasst und an der Kasse erstellt wird}
+  {RechnungsNr}{Eindeutige Identifikationsnummer der Rechnung}
+\attr{Rechnngsbetrag}{Gesamter Rechnungsbetrag in Euro}
+\attr{Zahlart}{Art des Transaktionsweges}
+\attr{Datum}{Datum, an dem die Rechnung erstellt wurde}
+\attr{Ort}{Name des Ortes, an dem die Rechnung erstellt wurde}
+
+% --- Rechnungsposition ---
+\entity{Rechnungsposition}{}
+  {PositionsNr}{Eindeutige Identifikationsnummer der Rechnungsposition}
+\attr{Bruttopreis}{Betrag der Rechnungsposition in Euro vor der Mehrwertsteuer}
+\attr{Anzahl identischer Speisen}{Anzahl von identischer Speisen, die in der Rechnungsposition zusammengefasst werden}
+
+% --- MwSt ---
+\entity{MwSt}
+  {Steuerlicher Aufschlag der auf die Rechnung ausgeübt wird}
+  {Bezeichnung}{Eindeutige Bezeichnung der Mehrwertsteuer}
+\attr{Steuersatz}{Betrag der Mehrwertsteuer in Prozent}
+\attr{Startdatum}{Datum, ab dem der Mehrwertsteuersatz gültig ist}
+\attr{Enddatum}{Datum, ab dem der Mehrwertsteuersatz nicht mehr gültig ist}
+
+\end{longtable}
+
+% ==================================================================
+\section*{Relationshiptypen}
+
+\begin{longtable}{@{}L{5cm} L{11.9cm}@{}}
+\toprule
+\rowcolor{kopfgrau}
+\textbf{Bezeichnung Relationshiptyp} & \textbf{Beschreibung} \\
+\midrule
+\endfirsthead
+
+\toprule
+\rowcolor{kopfgrau}
+\textbf{Bezeichnung Relationshiptyp} & \textbf{Beschreibung} \\
+\midrule
+\endhead
+
+\bottomrule
+\endlastfoot
+
+\rel{Unterteilen}{Bildet den Sachverhalt ab, dass ein Kantinenbetreiber in mindestens eine Abteilung unterteilt ist}
+\rel{Arbeiten für}{}
+\rel{Zugehören}{}
+\rel{Vorsitzen}{}
+\rel{Eintragen}{}
+\rel{Verfügbar am}{}
+\rel{Leitet}{}
+\rel{Besitzen}{}
+\rel{Zubereiten}{}
+\rel{Besteht aus}{}
+\rel{hat}{}
+\rel{Zugehören}{}
+\rel{Zusammengestellt aus}{}
+\rel{Anbieten}{}
+\rel{Zugeordnet}{}
+\rel{Abbilden}{}
+\rel{Bezieht sich auf}{}
+\rel{Enthalten}{}
+\rel{Ausgewiesen auf}{}
+
+\end{longtable}
+
+% ==================================================================
+\section*{Nebenbedingungen}
+
+% (im Original noch leer)
+
+\end{document}

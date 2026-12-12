@@ -1,0 +1,2275 @@
+{
+  "diagramType": 2,
+  "data": {
+    "nodes": [
+      {
+        "id": "ac32e69b-eb6e-4d5b-b948-9b862bb2f512",
+        "type": "Table",
+        "position": {
+          "x": 1503.6769043935478,
+          "y": 1257.190714290252
+        },
+        "data": {
+          "label": "KANTINENBETREIBER",
+          "isConnectable": false,
+          "columns": [
+            {
+              "id": "10e83060-3811-4fa1-b916-ad0fad8f8c1b",
+              "name": "Name",
+              "type": "VARCHAR(n)",
+              "isPrimaryKey": false,
+              "size": "30"
+            },
+            {
+              "id": "0589908d-5cf3-4ea2-b477-b4c5a31a0f21",
+              "name": "UmsatzSteuerID",
+              "type": "CHAR(n)",
+              "isPrimaryKey": true,
+              "isOptional": false,
+              "size": "11"
+            }
+          ],
+          "numberOfGroups": 0,
+          "isSelected": false
+        },
+        "measured": {
+          "width": 240,
+          "height": 75
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "ff4d1d04-3a94-45e3-b288-c63340f76cff",
+        "type": "Table",
+        "position": {
+          "x": 1186,
+          "y": 629
+        },
+        "data": {
+          "label": "ABTEILUNG",
+          "isConnectable": false,
+          "columns": [
+            {
+              "id": "b77a6e69-f218-48d0-9a05-349dba884e38",
+              "name": "Abteilungskennung",
+              "type": "INT",
+              "isPrimaryKey": true,
+              "isOptional": false,
+              "position": 0
+            },
+            {
+              "id": "7faf0a4d-cf97-46da-b85f-c0d5b6ccc080",
+              "name": "Abteilungsname",
+              "type": "VARCHAR(n)",
+              "isPrimaryKey": false,
+              "position": 1,
+              "size": "30"
+            },
+            {
+              "id": "ae82cef2-2e11-48ae-8c4c-f21edb69714c",
+              "name": "AbteilungsBeschreibung",
+              "type": "VARCHAR(n)",
+              "isPrimaryKey": false,
+              "isOptional": true,
+              "position": 2,
+              "size": "512"
+            },
+            {
+              "id": "8d257392-f3c2-4c04-ae05-3d81da8c9d50",
+              "name": "fk_ANGESTELLTE",
+              "type": "None",
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "7159e002-58bf-44ab-9923-68f9e6efc94c",
+                "sourceTableId": "2c3fb5b3-21ac-46ae-a24b-71ced5ac6d85",
+                "columns": [
+                  {
+                    "id": "fk_21226838-bbd5-44a9-ad2c-75ff139857b8",
+                    "name": "PersNr",
+                    "type": "INT"
+                  }
+                ]
+              },
+              "isOptional": true,
+              "position": 3
+            },
+            {
+              "id": "c00e36d3-42a9-4c8b-9cb2-e2be5d370fb9",
+              "name": "fk_KANTINENBETREIBER",
+              "type": "None",
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "c775c4ed-a2ef-42f6-9e32-e9c0e27f2c9f",
+                "sourceTableId": "ac32e69b-eb6e-4d5b-b948-9b862bb2f512",
+                "columns": [
+                  {
+                    "id": "fk_0589908d-5cf3-4ea2-b477-b4c5a31a0f21",
+                    "name": "UmsatzSteuerID",
+                    "type": "CHAR(n)",
+                    "size": "11"
+                  }
+                ]
+              },
+              "isOptional": false,
+              "position": 4
+            }
+          ],
+          "numberOfGroups": 0,
+          "isSelected": false
+        },
+        "measured": {
+          "width": 240,
+          "height": 166
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "df0b53b0-80d3-4733-8606-ce87df60fee1",
+        "type": "Table",
+        "position": {
+          "x": 717,
+          "y": 626
+        },
+        "data": {
+          "label": "FILIALE",
+          "isConnectable": false,
+          "columns": [
+            {
+              "id": "9f85483b-05bb-49e8-9ab1-c403a3393837",
+              "name": "PLZ",
+              "type": "CHAR(n)",
+              "isPrimaryKey": false,
+              "size": "5"
+            },
+            {
+              "id": "986076b8-e0f8-4735-9a2b-963c592a7775",
+              "name": "Ort",
+              "type": "VARCHAR(n)",
+              "isPrimaryKey": false,
+              "size": "30"
+            },
+            {
+              "id": "3d8c2a39-5bff-498c-8947-feaf0707813f",
+              "name": "Straße",
+              "type": "VARCHAR(n)",
+              "isPrimaryKey": false,
+              "size": "30"
+            },
+            {
+              "id": "571c8899-c9d5-430d-8972-c7cd77973b21",
+              "name": "HausNr",
+              "type": "VARCHAR(n)",
+              "isPrimaryKey": false,
+              "size": "4"
+            },
+            {
+              "id": "9b9233cb-6762-4fe1-a8a1-2a018375af5b",
+              "name": "Anzahl Plätze",
+              "type": "INT",
+              "isPrimaryKey": false
+            },
+            {
+              "id": "b472dd22-0dd5-4705-8871-b305da12772f",
+              "name": "fk_ABTEILUNG",
+              "type": "None",
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "e5976386-d1ff-40f6-8258-f27502026d1d",
+                "sourceTableId": "ff4d1d04-3a94-45e3-b288-c63340f76cff",
+                "columns": [
+                  {
+                    "id": "fk_b77a6e69-f218-48d0-9a05-349dba884e38",
+                    "name": "Abteilungskennung",
+                    "type": "INT"
+                  }
+                ]
+              },
+              "isPrimaryKey": true,
+              "isOptional": false
+            }
+          ],
+          "numberOfGroups": 0,
+          "isSelected": false
+        },
+        "measured": {
+          "width": 240,
+          "height": 175
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "2428b4d2-c721-4d0a-8a1b-131796cf132f",
+        "type": "Table",
+        "position": {
+          "x": 881,
+          "y": 1192
+        },
+        "data": {
+          "label": "VERWALTUNG",
+          "isConnectable": false,
+          "columns": [
+            {
+              "id": "72e9f058-624b-401d-a578-69eaaf6068ac",
+              "name": "fk_ABTEILUNGSFUNKTION",
+              "type": "None",
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "aa176828-355f-4155-9d5d-2c274e8f7301",
+                "sourceTableId": "0870cadd-5cf9-4077-9f1f-c9213fc69829",
+                "columns": [
+                  {
+                    "id": "fk_0c639d06-8ee9-4a16-8af5-8567068fe914",
+                    "name": "FunktionsNr",
+                    "type": "INT"
+                  }
+                ]
+              },
+              "isOptional": false
+            },
+            {
+              "id": "3a28ff33-77b3-4d92-aa2c-f309d3d4d6bb",
+              "name": "fk_ABTEILUNG",
+              "type": "None",
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "6e560799-0f5e-49d3-b796-82e784d6f515",
+                "sourceTableId": "ff4d1d04-3a94-45e3-b288-c63340f76cff",
+                "columns": [
+                  {
+                    "id": "fk_b77a6e69-f218-48d0-9a05-349dba884e38",
+                    "name": "Abteilungskennung",
+                    "type": "INT"
+                  }
+                ]
+              },
+              "isPrimaryKey": true,
+              "isOptional": false
+            }
+          ],
+          "numberOfGroups": 0,
+          "isSelected": false
+        },
+        "measured": {
+          "width": 240,
+          "height": 77
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "0870cadd-5cf9-4077-9f1f-c9213fc69829",
+        "type": "Table",
+        "position": {
+          "x": 897.971972238991,
+          "y": 1455.919658125383
+        },
+        "data": {
+          "label": "ABTEILUNGSFUNKTION",
+          "isConnectable": false,
+          "columns": [
+            {
+              "id": "0c639d06-8ee9-4a16-8af5-8567068fe914",
+              "name": "FunktionsNr",
+              "type": "INT",
+              "isPrimaryKey": true,
+              "isOptional": false
+            },
+            {
+              "id": "507ed1ef-c065-4851-a3f1-b26474b91e28",
+              "name": "FunktionsBeschreibung",
+              "type": "VARCHAR(n)",
+              "isPrimaryKey": false,
+              "size": "512"
+            }
+          ],
+          "numberOfGroups": 0,
+          "isSelected": false
+        },
+        "measured": {
+          "width": 240,
+          "height": 75
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "2c3fb5b3-21ac-46ae-a24b-71ced5ac6d85",
+        "type": "Table",
+        "position": {
+          "x": 1763.0735895998416,
+          "y": 592.4226759340262
+        },
+        "data": {
+          "label": "ANGESTELLTE",
+          "isConnectable": false,
+          "columns": [
+            {
+              "id": "21226838-bbd5-44a9-ad2c-75ff139857b8",
+              "name": "PersNr",
+              "type": "INT",
+              "isPrimaryKey": true,
+              "isOptional": false
+            },
+            {
+              "id": "2888e866-a6b6-402b-81b1-76901c57cbe3",
+              "name": "Name",
+              "type": "VARCHAR(n)",
+              "isPrimaryKey": false,
+              "size": "30"
+            },
+            {
+              "id": "4fe2ebdc-1df7-4072-bff9-e8b333723610",
+              "name": "Vorname",
+              "type": "VARCHAR(n)",
+              "isPrimaryKey": false,
+              "size": "30"
+            },
+            {
+              "id": "c5b50bf9-ad8e-4ab8-a8a3-a5bf685244e2",
+              "name": "Geschlecht",
+              "type": "CHAR(n)",
+              "isPrimaryKey": false,
+              "size": "1"
+            },
+            {
+              "id": "884eb3fd-6871-48f5-b024-5d56e88fc9c9",
+              "name": "EinstellungsDatum",
+              "type": "DATE",
+              "isPrimaryKey": false
+            },
+            {
+              "id": "a9f92c08-eff1-4d03-9b3c-1e7ee66de033",
+              "name": "EntlassungsDatum",
+              "type": "DATE",
+              "isPrimaryKey": false,
+              "isOptional": true
+            },
+            {
+              "id": "a6e673c6-78de-42cb-b310-93f0dda9a7c5",
+              "name": "fk_ABTEILUNG",
+              "type": "None",
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "cf950572-ee4d-45cc-b4bf-388fa3d4fb47",
+                "sourceTableId": "ff4d1d04-3a94-45e3-b288-c63340f76cff",
+                "columns": [
+                  {
+                    "id": "fk_b77a6e69-f218-48d0-9a05-349dba884e38",
+                    "name": "Abteilungskennung",
+                    "type": "INT"
+                  }
+                ]
+              },
+              "isOptional": false
+            }
+          ],
+          "numberOfGroups": 0,
+          "isSelected": false
+        },
+        "measured": {
+          "width": 240,
+          "height": 200
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "69802b3e-ec5d-47a7-89df-3c3c43a907f7",
+        "type": "Table",
+        "position": {
+          "x": 1025.6277208883048,
+          "y": -893.6387207614649
+        },
+        "data": {
+          "label": "ZUTATEN",
+          "isConnectable": false,
+          "columns": [
+            {
+              "id": "e6bdf095-9be8-4a51-802c-41f69c1c62d2",
+              "name": "Zutaten_ID",
+              "type": "INT",
+              "isPrimaryKey": true,
+              "isOptional": false
+            },
+            {
+              "id": "049cb93e-cd82-4a6f-9da3-92bf4b934103",
+              "name": "Beschreibungstext",
+              "type": "VARCHAR(n)",
+              "isPrimaryKey": false,
+              "size": "512"
+            },
+            {
+              "id": "948bc80d-4b64-47b4-b6a4-4abbcbca840e",
+              "name": "Einkaufspreis",
+              "type": "FLOAT",
+              "isPrimaryKey": false,
+              "isOptional": true
+            },
+            {
+              "id": "cb824ce1-b77c-493b-9f02-2523ecadbbcb",
+              "name": "Beschreibung für Zubereitung",
+              "type": "VARCHAR(n)",
+              "isPrimaryKey": false,
+              "size": "512"
+            },
+            {
+              "id": "9e7cf60e-2cd8-42fa-a36b-bb972b04a096",
+              "name": "Zubereitungszeit",
+              "type": "VARCHAR(n)",
+              "isPrimaryKey": false,
+              "size": "30"
+            }
+          ],
+          "numberOfGroups": 0,
+          "isSelected": false
+        },
+        "measured": {
+          "width": 240,
+          "height": 166
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "8887705a-0d38-4136-b336-aae8012331eb",
+        "type": "Table",
+        "position": {
+          "x": 2243,
+          "y": -359.0000000000001
+        },
+        "data": {
+          "label": "KATEGORIE",
+          "isConnectable": false,
+          "columns": [
+            {
+              "id": "a21409cb-e0c8-4533-a072-a7d46ae2c06e",
+              "name": "KategorieName",
+              "type": "VARCHAR(n)",
+              "isPrimaryKey": true,
+              "isOptional": false,
+              "size": "30"
+            },
+            {
+              "id": "d6f2449e-29f5-44f6-b0eb-475e6c4695f4",
+              "name": "KategrieBeschreibung",
+              "type": "VARCHAR(n)",
+              "isPrimaryKey": false,
+              "isOptional": true,
+              "size": "512"
+            }
+          ],
+          "numberOfGroups": 0,
+          "isSelected": false
+        },
+        "measured": {
+          "width": 240,
+          "height": 75
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "8d0af287-d355-448c-9a2a-55aeeeea9e67",
+        "type": "Table",
+        "position": {
+          "x": 1446,
+          "y": -98
+        },
+        "data": {
+          "label": "SPEISE",
+          "isConnectable": false,
+          "columns": [
+            {
+              "id": "447dbe2d-ba29-4b2f-9712-a52d785419fb",
+              "name": "Verkaufspreis",
+              "type": "FLOAT",
+              "isPrimaryKey": false
+            },
+            {
+              "id": "499a198e-f327-4a85-911c-e753568b3700",
+              "name": "SpeisenBezeichnung",
+              "type": "VARCHAR(n)",
+              "isPrimaryKey": true,
+              "isOptional": false,
+              "size": "64"
+            },
+            {
+              "id": "2f2491c6-1775-4acc-8400-6ac1ea28c3a7",
+              "name": "SpeisenBeschreibung",
+              "type": "VARCHAR(n)",
+              "isPrimaryKey": false,
+              "size": "512"
+            },
+            {
+              "id": "ea66b1db-1dee-4356-884e-22856a38ea2b",
+              "name": "fk_RECHNUNGSPOSITION",
+              "type": "None",
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "722c50ce-ed8f-4e60-aa2b-047bcf9b8df8",
+                "sourceTableId": "1a97a085-1024-4866-bb37-96acf27aa9d7",
+                "columns": [
+                  {
+                    "id": "fk_1c3c1705-5c7c-4380-8227-679ad01c687f",
+                    "name": "Positionsnummer",
+                    "type": "INT"
+                  },
+                  {
+                    "id": "fk_fk_76edeb15-d85b-4a9a-9669-f679bb93ffff",
+                    "name": "RechnungsNr",
+                    "type": "INT"
+                  }
+                ]
+              },
+              "isOptional": true
+            }
+          ],
+          "numberOfGroups": 0,
+          "isSelected": false
+        },
+        "measured": {
+          "width": 240,
+          "height": 142
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "e538bd1b-6b2c-488d-9094-234c47ae41f2",
+        "type": "Table",
+        "position": {
+          "x": 2288.8066539966417,
+          "y": 861.1663499160447
+        },
+        "data": {
+          "label": "VERFüGBARKEIT",
+          "isConnectable": false,
+          "columns": [
+            {
+              "id": "500d3af0-f85b-4ab7-8eba-552374f29a15",
+              "name": "AbwesnheitsGrund",
+              "type": "VARCHAR(n)",
+              "isPrimaryKey": false,
+              "size": "512"
+            },
+            {
+              "id": "1e8f3d79-64c2-406b-8a2a-c7040dc43a57",
+              "name": "StartAbwesend",
+              "type": "DATE",
+              "isPrimaryKey": false
+            },
+            {
+              "id": "595b3801-d42c-49cf-bc73-b451764f4fc9",
+              "name": "EndeAbwesend",
+              "type": "DATE",
+              "isPrimaryKey": false,
+              "isOptional": true
+            },
+            {
+              "id": "f9e29d4e-1ae9-4152-a329-185b586cefbc",
+              "name": "Plan_ID",
+              "type": "INT",
+              "isPrimaryKey": true,
+              "isOptional": false
+            },
+            {
+              "id": "7bc89806-423e-4bd2-a482-099c5d778f47",
+              "name": "fk_ANGESTELLTE",
+              "type": "None",
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "2bdfd2d9-0b8e-4419-9552-acafde7f924e",
+                "sourceTableId": "2c3fb5b3-21ac-46ae-a24b-71ced5ac6d85",
+                "columns": [
+                  {
+                    "id": "fk_21226838-bbd5-44a9-ad2c-75ff139857b8",
+                    "name": "PersNr",
+                    "type": "INT"
+                  }
+                ]
+              },
+              "isOptional": false
+            }
+          ],
+          "numberOfGroups": 0,
+          "isSelected": false
+        },
+        "measured": {
+          "width": 240,
+          "height": 150
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "79b14e48-23d1-446e-b523-f495c341b3d4",
+        "type": "Table",
+        "position": {
+          "x": 1119.5434640803105,
+          "y": -226.36303922409314
+        },
+        "data": {
+          "label": "MENü",
+          "isConnectable": false,
+          "columns": [
+            {
+              "id": "14879918-2a84-4752-9448-6790bba10eba",
+              "name": "fk_SPEISE",
+              "type": "None",
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "60a56733-6c57-4e55-a5e6-af080d696531",
+                "sourceTableId": "8d0af287-d355-448c-9a2a-55aeeeea9e67",
+                "columns": [
+                  {
+                    "id": "fk_499a198e-f327-4a85-911c-e753568b3700",
+                    "name": "SpeisenBezeichnung",
+                    "type": "VARCHAR(n)",
+                    "size": "64"
+                  }
+                ]
+              },
+              "isPrimaryKey": true,
+              "isOptional": false
+            }
+          ],
+          "numberOfGroups": 0,
+          "isSelected": false
+        },
+        "measured": {
+          "width": 240,
+          "height": 52
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "92d69d42-1a99-4e37-9220-ea811e08cd35",
+        "type": "Table",
+        "position": {
+          "x": 1771,
+          "y": -449
+        },
+        "data": {
+          "label": "GERICHT",
+          "isConnectable": false,
+          "columns": [
+            {
+              "id": "86c866da-7b97-4df8-8915-fda8a467ba1a",
+              "name": "Beschreibung für Zubereitung",
+              "type": "VARCHAR(n)",
+              "isPrimaryKey": false,
+              "size": "512"
+            },
+            {
+              "id": "e0b7f172-3eb6-41b0-b6b2-d9e5a471b3f8",
+              "name": "ZubereitungsZeit",
+              "type": "VARCHAR(n)",
+              "isPrimaryKey": false,
+              "size": "30"
+            },
+            {
+              "id": "386c27bf-89d4-48fd-af65-4f2d306c3730",
+              "name": "fk_KATEGORIE",
+              "type": "None",
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "4a8c1944-dfa7-4139-956c-aaf9aa607153",
+                "sourceTableId": "8887705a-0d38-4136-b336-aae8012331eb",
+                "columns": [
+                  {
+                    "id": "fk_a21409cb-e0c8-4533-a072-a7d46ae2c06e",
+                    "name": "KategorieName",
+                    "type": "VARCHAR(n)",
+                    "size": "30"
+                  }
+                ]
+              },
+              "isOptional": false
+            },
+            {
+              "id": "a399c076-6652-48fc-bc08-1fb271e6ec1d",
+              "name": "fk_SPEISE",
+              "type": "None",
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "f4108082-0196-4cd4-a37d-689ba62a703f",
+                "sourceTableId": "8d0af287-d355-448c-9a2a-55aeeeea9e67",
+                "columns": [
+                  {
+                    "id": "fk_499a198e-f327-4a85-911c-e753568b3700",
+                    "name": "SpeisenBezeichnung",
+                    "type": "VARCHAR(n)",
+                    "size": "64"
+                  }
+                ]
+              },
+              "isPrimaryKey": true,
+              "isOptional": false
+            }
+          ],
+          "numberOfGroups": 0,
+          "isSelected": false
+        },
+        "measured": {
+          "width": 240,
+          "height": 142
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "cfaa656d-c81a-4f2f-a28c-341f7791c7e5",
+        "type": "Table",
+        "position": {
+          "x": 72.50399605317949,
+          "y": 666.0942993990625
+        },
+        "data": {
+          "label": "RECHNUNG",
+          "isConnectable": false,
+          "columns": [
+            {
+              "id": "a82d2c3d-4d8d-4629-9144-c34b7c7dc66b",
+              "name": "Rechnungsbetrag",
+              "type": "FLOAT",
+              "isPrimaryKey": false
+            },
+            {
+              "id": "76edeb15-d85b-4a9a-9669-f679bb93ffff",
+              "name": "RechnungsNr",
+              "type": "INT",
+              "isPrimaryKey": true,
+              "isOptional": false
+            },
+            {
+              "id": "bd77fab9-a128-4efe-8802-1ebcfc3bd2d5",
+              "name": "Datum",
+              "type": "DATE",
+              "isPrimaryKey": false
+            },
+            {
+              "id": "17c9a966-c583-4b16-b287-ecbe8bd82a25",
+              "name": "Ort",
+              "type": "VARCHAR(n)",
+              "isPrimaryKey": false,
+              "size": "30"
+            },
+            {
+              "id": "c48a8552-dfe3-4365-8ecc-ae2834369f9e",
+              "name": "Zahlart",
+              "type": "VARCHAR(n)",
+              "isPrimaryKey": false,
+              "size": "30"
+            },
+            {
+              "id": "19136124-ab5a-42d7-ab3c-0009bfaa605e",
+              "name": "fk_MWST",
+              "type": "None",
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "30d4e7f5-43bf-4291-aaaf-1ecab3021044",
+                "sourceTableId": "c15d90fa-939c-45b9-b8e3-fac71b50334d",
+                "columns": [
+                  {
+                    "id": "fk_e5bb76a1-6faa-4067-a6e6-8f6570d629cf",
+                    "name": "MwST_ID",
+                    "type": "INT"
+                  }
+                ]
+              },
+              "isOptional": true
+            },
+            {
+              "id": "749e65d4-1135-48fd-80b4-975e38e0d50c",
+              "name": "fk_FILIALE",
+              "type": "None",
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "be53b494-5ab6-422f-8e97-7fe48f70fce9",
+                "sourceTableId": "df0b53b0-80d3-4733-8606-ce87df60fee1",
+                "columns": []
+              },
+              "isOptional": false
+            }
+          ],
+          "numberOfGroups": 0,
+          "isSelected": false
+        },
+        "measured": {
+          "width": 240,
+          "height": 200
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "c15d90fa-939c-45b9-b8e3-fac71b50334d",
+        "type": "Table",
+        "position": {
+          "x": -443.54000407012643,
+          "y": 838.5415820162582
+        },
+        "data": {
+          "label": "MWST",
+          "isConnectable": false,
+          "columns": [
+            {
+              "id": "5959275b-5446-46b8-b1a0-c75a30f8c12e",
+              "name": "Steuersatz",
+              "type": "FLOAT",
+              "isPrimaryKey": false
+            },
+            {
+              "id": "4610f8b6-d97e-4690-92b6-2ee779281932",
+              "name": "Startdatum",
+              "type": "DATE",
+              "isPrimaryKey": false
+            },
+            {
+              "id": "bcdffc3f-7176-43bb-bcba-3ff927d49177",
+              "name": "Enddatum",
+              "type": "DATE",
+              "isPrimaryKey": false,
+              "isOptional": true
+            },
+            {
+              "id": "e5bb76a1-6faa-4067-a6e6-8f6570d629cf",
+              "name": "MwST_ID",
+              "type": "INT",
+              "isPrimaryKey": true,
+              "isOptional": false
+            }
+          ],
+          "numberOfGroups": 0,
+          "isSelected": false
+        },
+        "measured": {
+          "width": 240,
+          "height": 125
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "1a97a085-1024-4866-bb37-96acf27aa9d7",
+        "type": "Table",
+        "position": {
+          "x": -443.71710180281286,
+          "y": 663.7264251502344
+        },
+        "data": {
+          "label": "RECHNUNGSPOSITION",
+          "isConnectable": false,
+          "columns": [
+            {
+              "id": "1c3c1705-5c7c-4380-8227-679ad01c687f",
+              "name": "Positionsnummer",
+              "type": "INT",
+              "isPrimaryKey": true,
+              "isOptional": false
+            },
+            {
+              "id": "d15f5e7f-2822-48f8-8b58-34ed999076d9",
+              "name": "Anzahl Identischer Speisen",
+              "type": "INT",
+              "isPrimaryKey": false
+            },
+            {
+              "id": "9f8f4142-296f-4a1a-b898-c5821c1be91c",
+              "name": "Bruttopreis",
+              "type": "FLOAT",
+              "isPrimaryKey": false
+            },
+            {
+              "id": "1e1c85e8-2f1a-4d07-9f39-f9dffdba01d4",
+              "name": "fk_RECHNUNG",
+              "type": "None",
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "c676ed26-9d8e-4353-bf32-987228a839da",
+                "sourceTableId": "cfaa656d-c81a-4f2f-a28c-341f7791c7e5",
+                "columns": [
+                  {
+                    "id": "fk_76edeb15-d85b-4a9a-9669-f679bb93ffff",
+                    "name": "RechnungsNr",
+                    "type": "INT"
+                  }
+                ]
+              },
+              "isPrimaryKey": true,
+              "isOptional": false
+            }
+          ],
+          "numberOfGroups": 0,
+          "isSelected": false,
+          "isWeak": true
+        },
+        "measured": {
+          "width": 240,
+          "height": 142
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "e5bb2787-2cbd-4fff-b54c-2220176cd307",
+        "type": "Table",
+        "position": {
+          "x": 2697.950597478307,
+          "y": 708.7870518912702
+        },
+        "data": {
+          "label": "WOCHENTAG",
+          "isConnectable": false,
+          "columns": [
+            {
+              "id": "3a61b0e2-229e-4c52-aa3f-136caa1397fb",
+              "name": "WochentagName",
+              "type": "VARCHAR(n)",
+              "isPrimaryKey": true,
+              "isOptional": false,
+              "size": "10"
+            }
+          ],
+          "numberOfGroups": 0,
+          "isSelected": false
+        },
+        "measured": {
+          "width": 240,
+          "height": 51
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "fd350be0-331e-471a-ac66-7635ec6d16e3",
+        "type": "Table",
+        "position": {
+          "x": 698.1985031073068,
+          "y": -448.4508420021399
+        },
+        "data": {
+          "label": "MUSTERSPEISEPLAN",
+          "isConnectable": false,
+          "columns": [
+            {
+              "id": "dbe4d01a-f5da-41cf-869c-fb580e53add2",
+              "name": "Musterspeiseplan_ID",
+              "type": "INT",
+              "isPrimaryKey": true,
+              "isOptional": false
+            },
+            {
+              "id": "2ef3d9df-0705-4a0e-930f-ca2ac9ba66c8",
+              "name": "MuSPBeschreibung",
+              "type": "VARCHAR(n)",
+              "isPrimaryKey": false,
+              "size": "512"
+            }
+          ],
+          "numberOfGroups": 0,
+          "isSelected": false
+        },
+        "measured": {
+          "width": 240,
+          "height": 75
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "82f9d347-2100-4308-9529-a9f044c4f70e",
+        "type": "Table",
+        "position": {
+          "x": 496.05873656054484,
+          "y": 91.40939145109792
+        },
+        "data": {
+          "label": "SPEISEPLANELEMENT",
+          "isConnectable": false,
+          "columns": [
+            {
+              "id": "3c9d45b1-acae-4f6c-aca6-a96d934c0d86",
+              "name": "Portionen",
+              "type": "INT",
+              "isPrimaryKey": false
+            },
+            {
+              "id": "7f2138af-4fee-4dda-abc1-039775fc5903",
+              "name": "Datum",
+              "type": "DATE",
+              "isPrimaryKey": false
+            },
+            {
+              "id": "5496d4f7-f4d9-4f82-b69d-3edcc46177f2",
+              "name": "Element_ID",
+              "type": "INT",
+              "isPrimaryKey": true,
+              "isOptional": false
+            }
+          ],
+          "numberOfGroups": 0,
+          "isSelected": false
+        },
+        "measured": {
+          "width": 240,
+          "height": 100
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "7759d8dc-777e-4ff1-b60e-96ea25487389",
+        "type": "Table",
+        "position": {
+          "x": 2279.0015711111805,
+          "y": 507.768437590644
+        },
+        "data": {
+          "label": "QUALIFIKATION",
+          "isConnectable": false,
+          "columns": [
+            {
+              "id": "32ea4e65-16a3-4c51-9d5d-f4042134a63c",
+              "name": "ZertifikatsNr",
+              "type": "INT",
+              "isPrimaryKey": true,
+              "isOptional": false
+            },
+            {
+              "id": "5a8a91d9-8ff8-44eb-862d-24dc05ed8296",
+              "name": "Name",
+              "type": "VARCHAR(n)",
+              "isPrimaryKey": false,
+              "size": "30"
+            },
+            {
+              "id": "30482162-11f7-48ad-9fea-4d17e4bf9e9f",
+              "name": "Beschreibung",
+              "type": "VARCHAR(n)",
+              "isPrimaryKey": false,
+              "size": "256"
+            },
+            {
+              "id": "fa085fee-64c0-4fee-820d-99f8d63ddf5e",
+              "name": "fk_ANGESTELLTE",
+              "type": "None",
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "269643a7-e5c8-429e-8ad4-61a72f3e786f",
+                "sourceTableId": "2c3fb5b3-21ac-46ae-a24b-71ced5ac6d85",
+                "columns": [
+                  {
+                    "id": "fk_21226838-bbd5-44a9-ad2c-75ff139857b8",
+                    "name": "PersNr",
+                    "type": "INT"
+                  }
+                ]
+              },
+              "isOptional": true
+            }
+          ],
+          "numberOfGroups": 0,
+          "isSelected": false
+        },
+        "measured": {
+          "width": 240,
+          "height": 126
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "8e7049ea-bf19-471d-a499-18521695ecb2",
+        "type": "Table",
+        "position": {
+          "x": 1448.3138604441524,
+          "y": -887.8193603807324
+        },
+        "data": {
+          "label": "BESTEHEN AUS",
+          "isConnectable": false,
+          "columns": [
+            {
+              "id": "3a01fffd-0547-4574-821d-4d13dfaa319b",
+              "name": "Menge pro Portion",
+              "type": "INT",
+              "isPrimaryKey": false
+            },
+            {
+              "id": "8f37f13b-3aab-4b24-89e1-66336fff9ef5",
+              "name": "fk_GERICHT",
+              "type": "None",
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "50fe68d6-1a07-4b23-8225-4afcb35bb667",
+                "sourceTableId": "92d69d42-1a99-4e37-9220-ea811e08cd35",
+                "columns": []
+              },
+              "isPrimaryKey": true,
+              "isOptional": false
+            },
+            {
+              "id": "8fda8eae-5661-4b6d-a717-a6e7f42076bc",
+              "name": "fk_ZUTATEN",
+              "type": "None",
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "eb9431be-7c56-4e28-9947-74a651afd45c",
+                "sourceTableId": "69802b3e-ec5d-47a7-89df-3c3c43a907f7",
+                "columns": [
+                  {
+                    "id": "fk_e6bdf095-9be8-4a51-802c-41f69c1c62d2",
+                    "name": "Zutaten_ID",
+                    "type": "INT"
+                  }
+                ]
+              },
+              "isPrimaryKey": true,
+              "isOptional": false
+            }
+          ],
+          "numberOfGroups": 0,
+          "isSelected": false
+        },
+        "measured": {
+          "width": 240,
+          "height": 101
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "94059280-c759-42a3-9a5f-4c6393d6b63e",
+        "type": "Table",
+        "position": {
+          "x": 1123.3634771264249,
+          "y": -533.4096416044474
+        },
+        "data": {
+          "label": "ZUGEHöREN",
+          "isConnectable": false,
+          "columns": [
+            {
+              "id": "43ffad96-510f-4b7f-8b47-85f6f32432f7",
+              "name": "fk_GERICHT",
+              "type": "None",
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "9c99217e-e0d5-4733-84d9-62618bfb5e87",
+                "sourceTableId": "92d69d42-1a99-4e37-9220-ea811e08cd35",
+                "columns": []
+              },
+              "isPrimaryKey": true,
+              "isOptional": false
+            },
+            {
+              "id": "17c22d22-6694-484a-9546-e6611f37d840",
+              "name": "fk_MENü",
+              "type": "None",
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "308fe551-847d-498a-895b-907ec1fcfba1",
+                "sourceTableId": "79b14e48-23d1-446e-b523-f495c341b3d4",
+                "columns": []
+              },
+              "isPrimaryKey": true,
+              "isOptional": false
+            }
+          ],
+          "numberOfGroups": 0,
+          "isSelected": false
+        },
+        "measured": {
+          "width": 240,
+          "height": 77
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "1d97edc9-5480-4f2f-8721-e91ae1e3f2a2",
+        "type": "Table",
+        "position": {
+          "x": -211.4007484463466,
+          "y": -460.22542100106995
+        },
+        "data": {
+          "label": "ZUGEORDNET",
+          "isConnectable": false,
+          "columns": [
+            {
+              "id": "a03b2fe1-82ef-48c1-a57c-7c1a4cfb5c56",
+              "name": "Kalenderwoche",
+              "type": "INT",
+              "isPrimaryKey": false
+            },
+            {
+              "id": "0548ed51-f1d7-46c4-8b1a-f60809ef8dcd",
+              "name": "fk_MUSTERSPEISEPLAN",
+              "type": "None",
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "276592ff-a10f-43a0-9083-558738f91de2",
+                "sourceTableId": "fd350be0-331e-471a-ac66-7635ec6d16e3",
+                "columns": [
+                  {
+                    "id": "fk_dbe4d01a-f5da-41cf-869c-fb580e53add2",
+                    "name": "Musterspeiseplan_ID",
+                    "type": "INT"
+                  }
+                ]
+              },
+              "isPrimaryKey": true,
+              "isOptional": false
+            },
+            {
+              "id": "a533c57c-d75d-486a-8228-72a53dd058f0",
+              "name": "fk_FILIALE",
+              "type": "None",
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "1ca852b2-31f0-4470-90d1-4bec3005e000",
+                "sourceTableId": "df0b53b0-80d3-4733-8606-ce87df60fee1",
+                "columns": []
+              },
+              "isPrimaryKey": true,
+              "isOptional": false
+            }
+          ],
+          "numberOfGroups": 0,
+          "isSelected": false
+        },
+        "measured": {
+          "width": 240,
+          "height": 101
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "09ea87f7-593b-4038-ad0b-27a5de44f77b",
+        "type": "Table",
+        "position": {
+          "x": -43.47063171972758,
+          "y": 328.70469572554896
+        },
+        "data": {
+          "label": "ANBIETEN",
+          "isConnectable": false,
+          "columns": [
+            {
+              "id": "5552a57e-2641-4290-94ac-449c5ca7a2e0",
+              "name": "fk_SPEISEPLANELEMENT",
+              "type": "None",
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "13164664-3baa-48d4-8cba-32a2eb0547d4",
+                "sourceTableId": "82f9d347-2100-4308-9529-a9f044c4f70e",
+                "columns": [
+                  {
+                    "id": "fk_5496d4f7-f4d9-4f82-b69d-3edcc46177f2",
+                    "name": "Element_ID",
+                    "type": "INT"
+                  }
+                ]
+              },
+              "isPrimaryKey": true,
+              "isOptional": false
+            },
+            {
+              "id": "e9810559-18ed-4e13-9cae-685d6cfecddc",
+              "name": "fk_FILIALE",
+              "type": "None",
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "91bd1f9a-693f-49df-b418-bef2b675dd28",
+                "sourceTableId": "df0b53b0-80d3-4733-8606-ce87df60fee1",
+                "columns": []
+              },
+              "isPrimaryKey": true,
+              "isOptional": false
+            }
+          ],
+          "numberOfGroups": 0,
+          "isSelected": true
+        },
+        "measured": {
+          "width": 240,
+          "height": 77
+        },
+        "selected": true,
+        "dragging": false
+      },
+      {
+        "id": "e8e6f1bb-e28c-4242-8487-f9ca8f3f75c9",
+        "type": "Table",
+        "position": {
+          "x": 837.0293682802724,
+          "y": 45.70469572554896
+        },
+        "data": {
+          "label": "ZUSAMMENGESTELLT AUS",
+          "isConnectable": false,
+          "columns": [
+            {
+              "id": "8f8b2dd1-cedf-400c-98e9-aaed705b4d8f",
+              "name": "fk_SPEISEPLANELEMENT",
+              "type": "None",
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "0facf481-bc29-4263-aa39-c212cb84f71e",
+                "sourceTableId": "82f9d347-2100-4308-9529-a9f044c4f70e",
+                "columns": [
+                  {
+                    "id": "fk_5496d4f7-f4d9-4f82-b69d-3edcc46177f2",
+                    "name": "Element_ID",
+                    "type": "INT"
+                  }
+                ]
+              },
+              "isPrimaryKey": true,
+              "isOptional": false
+            },
+            {
+              "id": "e480fedd-779d-42cd-a28a-7033589a9df0",
+              "name": "fk_SPEISE",
+              "type": "None",
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "d1628ae1-1710-4970-96be-95e821c661db",
+                "sourceTableId": "8d0af287-d355-448c-9a2a-55aeeeea9e67",
+                "columns": [
+                  {
+                    "id": "fk_499a198e-f327-4a85-911c-e753568b3700",
+                    "name": "SpeisenBezeichnung",
+                    "type": "VARCHAR(n)",
+                    "size": "64"
+                  }
+                ]
+              },
+              "isPrimaryKey": true,
+              "isOptional": false
+            }
+          ],
+          "numberOfGroups": 0,
+          "isSelected": false
+        },
+        "measured": {
+          "width": 240,
+          "height": 77
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "752351a1-99ae-46d0-ac43-587e456b93aa",
+        "type": "Table",
+        "position": {
+          "x": 2297.116321478092,
+          "y": 711.3294349898803
+        },
+        "data": {
+          "label": "ANWESEND_AN",
+          "isConnectable": false,
+          "columns": [
+            {
+              "id": "f4febee0-2fe6-458c-a5fe-f36a13447568",
+              "name": "fk_WOCHENTAG",
+              "type": "None",
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "cbf20a19-ad03-4852-8cb0-d1237181b380",
+                "sourceTableId": "e5bb2787-2cbd-4fff-b54c-2220176cd307",
+                "columns": [
+                  {
+                    "id": "fk_3a61b0e2-229e-4c52-aa3f-136caa1397fb",
+                    "name": "WochentagName",
+                    "type": "VARCHAR(n)",
+                    "size": "10"
+                  }
+                ]
+              },
+              "isPrimaryKey": true,
+              "isOptional": false
+            },
+            {
+              "id": "1df08263-b67b-4b3e-93ac-5476a5db6220",
+              "name": "fk_ANGESTELLTE",
+              "type": "None",
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "4b6127ca-14a9-4459-9771-b327ecd0e4ae",
+                "sourceTableId": "2c3fb5b3-21ac-46ae-a24b-71ced5ac6d85",
+                "columns": [
+                  {
+                    "id": "fk_21226838-bbd5-44a9-ad2c-75ff139857b8",
+                    "name": "PersNr",
+                    "type": "INT"
+                  }
+                ]
+              },
+              "isPrimaryKey": true,
+              "isOptional": false
+            }
+          ],
+          "numberOfGroups": 0,
+          "isSelected": false
+        },
+        "measured": {
+          "width": 240,
+          "height": 77
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "388c5e86-13b6-4ab6-90ae-a78cad101fb5",
+        "type": "Table",
+        "position": {
+          "x": 387.0992515536534,
+          "y": -65.22542100106989
+        },
+        "data": {
+          "label": "FESTLEGEN",
+          "isConnectable": false,
+          "columns": [
+            {
+              "id": "a8871711-d467-494d-a1bd-d05b345ada5c",
+              "name": "fk_MUSTERSPEISEPLAN",
+              "type": "None",
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "13a77903-06b7-4d56-a3dc-f1472531a336",
+                "sourceTableId": "fd350be0-331e-471a-ac66-7635ec6d16e3",
+                "columns": [
+                  {
+                    "id": "fk_dbe4d01a-f5da-41cf-869c-fb580e53add2",
+                    "name": "Musterspeiseplan_ID",
+                    "type": "INT"
+                  }
+                ]
+              },
+              "isPrimaryKey": true,
+              "isOptional": false,
+              "position": 0
+            },
+            {
+              "id": "bdb26b56-6406-4d2e-ac75-9b0d3aaf9ec7",
+              "name": "fk_SPEISE",
+              "type": "None",
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "e30dd726-8e1a-4272-bd80-5479f1a42318",
+                "sourceTableId": "8d0af287-d355-448c-9a2a-55aeeeea9e67",
+                "columns": [
+                  {
+                    "id": "fk_499a198e-f327-4a85-911c-e753568b3700",
+                    "name": "SpeisenBezeichnung",
+                    "type": "VARCHAR(n)",
+                    "size": "64"
+                  }
+                ]
+              },
+              "isPrimaryKey": true,
+              "isOptional": false,
+              "position": 1
+            },
+            {
+              "id": "f95ac08f-b57b-4350-ae6d-fbf0ef6ee038",
+              "name": "Wochentag",
+              "type": "VARCHAR(n)",
+              "isPrimaryKey": false,
+              "position": 2,
+              "size": "10"
+            }
+          ],
+          "numberOfGroups": 0,
+          "isSelected": false
+        },
+        "measured": {
+          "width": 240,
+          "height": 101
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "4952b368-cc83-40e5-aad0-854a266e5752",
+        "type": "Table",
+        "position": {
+          "x": 1756.3447596164851,
+          "y": 250.69698144299025
+        },
+        "data": {
+          "label": "Zubereiten",
+          "isConnectable": false,
+          "columns": [
+            {
+              "id": "839fe636-1acc-441e-9dd4-318cfe4592c6",
+              "name": "Datum",
+              "type": "DATE",
+              "position": 0,
+              "isUnique": false
+            },
+            {
+              "id": "fk_04e000b1-1326-4ba6-b509-163673189e3b",
+              "name": "fk_SPEISE",
+              "type": "None",
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "dff08749-0a16-463f-8943-37aa1b12d586",
+                "sourceTableId": "8d0af287-d355-448c-9a2a-55aeeeea9e67",
+                "columns": [
+                  {
+                    "id": "fk_499a198e-f327-4a85-911c-e753568b3700",
+                    "name": "SpeisenBezeichnung",
+                    "type": "VARCHAR(n)",
+                    "size": "64"
+                  }
+                ]
+              },
+              "isUnique": false,
+              "position": 1
+            },
+            {
+              "id": "fk_b8c04689-1395-4e57-8e0b-d4ae8820af69",
+              "name": "fk_ANGESTELLTE",
+              "type": "None",
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "40bfee16-48c6-47e5-95cc-9f98c88130eb",
+                "sourceTableId": "2c3fb5b3-21ac-46ae-a24b-71ced5ac6d85",
+                "columns": [
+                  {
+                    "id": "fk_21226838-bbd5-44a9-ad2c-75ff139857b8",
+                    "name": "PersNr",
+                    "type": "INT"
+                  }
+                ]
+              },
+              "isUnique": true,
+              "position": 2
+            }
+          ],
+          "isSelected": false
+        },
+        "measured": {
+          "width": 240,
+          "height": 101
+        },
+        "selected": false,
+        "dragging": false
+      }
+    ],
+    "edges": [
+      {
+        "id": "ac32e69b-eb6e-4d5b-b948-9b862bb2f512->ff4d1d04-3a94-45e3-b288-c63340f76cff_c775c4ed-a2ef-42f6-9e32-e9c0e27f2c9f",
+        "type": "Relational",
+        "source": "ac32e69b-eb6e-4d5b-b948-9b862bb2f512",
+        "targetHandle": "foreign-key-handle-c775c4ed-a2ef-42f6-9e32-e9c0e27f2c9f",
+        "target": "ff4d1d04-3a94-45e3-b288-c63340f76cff",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "c775c4ed-a2ef-42f6-9e32-e9c0e27f2c9f",
+            "sourceTableId": "ac32e69b-eb6e-4d5b-b948-9b862bb2f512",
+            "columns": [
+              {
+                "id": "fk_0589908d-5cf3-4ea2-b477-b4c5a31a0f21",
+                "name": "UmsatzSteuerID",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "2c3fb5b3-21ac-46ae-a24b-71ced5ac6d85->ff4d1d04-3a94-45e3-b288-c63340f76cff_7159e002-58bf-44ab-9923-68f9e6efc94c",
+        "type": "Relational",
+        "source": "2c3fb5b3-21ac-46ae-a24b-71ced5ac6d85",
+        "targetHandle": "foreign-key-handle-7159e002-58bf-44ab-9923-68f9e6efc94c",
+        "target": "ff4d1d04-3a94-45e3-b288-c63340f76cff",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "7159e002-58bf-44ab-9923-68f9e6efc94c",
+            "sourceTableId": "2c3fb5b3-21ac-46ae-a24b-71ced5ac6d85",
+            "columns": [
+              {
+                "id": "fk_21226838-bbd5-44a9-ad2c-75ff139857b8",
+                "name": "PersNr",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "ff4d1d04-3a94-45e3-b288-c63340f76cff->df0b53b0-80d3-4733-8606-ce87df60fee1_e5976386-d1ff-40f6-8258-f27502026d1d",
+        "type": "Relational",
+        "source": "ff4d1d04-3a94-45e3-b288-c63340f76cff",
+        "targetHandle": "foreign-key-handle-e5976386-d1ff-40f6-8258-f27502026d1d",
+        "target": "df0b53b0-80d3-4733-8606-ce87df60fee1",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "e5976386-d1ff-40f6-8258-f27502026d1d",
+            "sourceTableId": "ff4d1d04-3a94-45e3-b288-c63340f76cff",
+            "columns": [
+              {
+                "id": "fk_b77a6e69-f218-48d0-9a05-349dba884e38",
+                "name": "Abteilungskennung",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "0870cadd-5cf9-4077-9f1f-c9213fc69829->2428b4d2-c721-4d0a-8a1b-131796cf132f_aa176828-355f-4155-9d5d-2c274e8f7301",
+        "type": "Relational",
+        "source": "0870cadd-5cf9-4077-9f1f-c9213fc69829",
+        "targetHandle": "foreign-key-handle-aa176828-355f-4155-9d5d-2c274e8f7301",
+        "target": "2428b4d2-c721-4d0a-8a1b-131796cf132f",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "aa176828-355f-4155-9d5d-2c274e8f7301",
+            "sourceTableId": "0870cadd-5cf9-4077-9f1f-c9213fc69829",
+            "columns": [
+              {
+                "id": "fk_0c639d06-8ee9-4a16-8af5-8567068fe914",
+                "name": "FunktionsNr",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "ff4d1d04-3a94-45e3-b288-c63340f76cff->2428b4d2-c721-4d0a-8a1b-131796cf132f_6e560799-0f5e-49d3-b796-82e784d6f515",
+        "type": "Relational",
+        "source": "ff4d1d04-3a94-45e3-b288-c63340f76cff",
+        "targetHandle": "foreign-key-handle-6e560799-0f5e-49d3-b796-82e784d6f515",
+        "target": "2428b4d2-c721-4d0a-8a1b-131796cf132f",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "6e560799-0f5e-49d3-b796-82e784d6f515",
+            "sourceTableId": "ff4d1d04-3a94-45e3-b288-c63340f76cff",
+            "columns": [
+              {
+                "id": "fk_b77a6e69-f218-48d0-9a05-349dba884e38",
+                "name": "Abteilungskennung",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "ff4d1d04-3a94-45e3-b288-c63340f76cff->2c3fb5b3-21ac-46ae-a24b-71ced5ac6d85_cf950572-ee4d-45cc-b4bf-388fa3d4fb47",
+        "type": "Relational",
+        "source": "ff4d1d04-3a94-45e3-b288-c63340f76cff",
+        "targetHandle": "foreign-key-handle-cf950572-ee4d-45cc-b4bf-388fa3d4fb47",
+        "target": "2c3fb5b3-21ac-46ae-a24b-71ced5ac6d85",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "cf950572-ee4d-45cc-b4bf-388fa3d4fb47",
+            "sourceTableId": "ff4d1d04-3a94-45e3-b288-c63340f76cff",
+            "columns": [
+              {
+                "id": "fk_b77a6e69-f218-48d0-9a05-349dba884e38",
+                "name": "Abteilungskennung",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "1a97a085-1024-4866-bb37-96acf27aa9d7->8d0af287-d355-448c-9a2a-55aeeeea9e67_722c50ce-ed8f-4e60-aa2b-047bcf9b8df8",
+        "type": "Relational",
+        "source": "1a97a085-1024-4866-bb37-96acf27aa9d7",
+        "targetHandle": "foreign-key-handle-722c50ce-ed8f-4e60-aa2b-047bcf9b8df8",
+        "target": "8d0af287-d355-448c-9a2a-55aeeeea9e67",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "722c50ce-ed8f-4e60-aa2b-047bcf9b8df8",
+            "sourceTableId": "1a97a085-1024-4866-bb37-96acf27aa9d7",
+            "columns": [
+              {
+                "id": "fk_1c3c1705-5c7c-4380-8227-679ad01c687f",
+                "name": "Positionsnummer",
+                "type": "INT"
+              },
+              {
+                "id": "fk_fk_76edeb15-d85b-4a9a-9669-f679bb93ffff",
+                "name": "RechnungsNr",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "2c3fb5b3-21ac-46ae-a24b-71ced5ac6d85->e538bd1b-6b2c-488d-9094-234c47ae41f2_2bdfd2d9-0b8e-4419-9552-acafde7f924e",
+        "type": "Relational",
+        "source": "2c3fb5b3-21ac-46ae-a24b-71ced5ac6d85",
+        "targetHandle": "foreign-key-handle-2bdfd2d9-0b8e-4419-9552-acafde7f924e",
+        "target": "e538bd1b-6b2c-488d-9094-234c47ae41f2",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "2bdfd2d9-0b8e-4419-9552-acafde7f924e",
+            "sourceTableId": "2c3fb5b3-21ac-46ae-a24b-71ced5ac6d85",
+            "columns": [
+              {
+                "id": "fk_21226838-bbd5-44a9-ad2c-75ff139857b8",
+                "name": "PersNr",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "8d0af287-d355-448c-9a2a-55aeeeea9e67->79b14e48-23d1-446e-b523-f495c341b3d4_60a56733-6c57-4e55-a5e6-af080d696531",
+        "type": "Relational",
+        "source": "8d0af287-d355-448c-9a2a-55aeeeea9e67",
+        "targetHandle": "foreign-key-handle-60a56733-6c57-4e55-a5e6-af080d696531",
+        "target": "79b14e48-23d1-446e-b523-f495c341b3d4",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "60a56733-6c57-4e55-a5e6-af080d696531",
+            "sourceTableId": "8d0af287-d355-448c-9a2a-55aeeeea9e67",
+            "columns": [
+              {
+                "id": "fk_499a198e-f327-4a85-911c-e753568b3700",
+                "name": "SpeisenBezeichnung",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "8887705a-0d38-4136-b336-aae8012331eb->92d69d42-1a99-4e37-9220-ea811e08cd35_4a8c1944-dfa7-4139-956c-aaf9aa607153",
+        "type": "Relational",
+        "source": "8887705a-0d38-4136-b336-aae8012331eb",
+        "targetHandle": "foreign-key-handle-4a8c1944-dfa7-4139-956c-aaf9aa607153",
+        "target": "92d69d42-1a99-4e37-9220-ea811e08cd35",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "4a8c1944-dfa7-4139-956c-aaf9aa607153",
+            "sourceTableId": "8887705a-0d38-4136-b336-aae8012331eb",
+            "columns": [
+              {
+                "id": "fk_a21409cb-e0c8-4533-a072-a7d46ae2c06e",
+                "name": "Name",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "8d0af287-d355-448c-9a2a-55aeeeea9e67->92d69d42-1a99-4e37-9220-ea811e08cd35_f4108082-0196-4cd4-a37d-689ba62a703f",
+        "type": "Relational",
+        "source": "8d0af287-d355-448c-9a2a-55aeeeea9e67",
+        "targetHandle": "foreign-key-handle-f4108082-0196-4cd4-a37d-689ba62a703f",
+        "target": "92d69d42-1a99-4e37-9220-ea811e08cd35",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "f4108082-0196-4cd4-a37d-689ba62a703f",
+            "sourceTableId": "8d0af287-d355-448c-9a2a-55aeeeea9e67",
+            "columns": [
+              {
+                "id": "fk_499a198e-f327-4a85-911c-e753568b3700",
+                "name": "SpeisenBezeichnung",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "c15d90fa-939c-45b9-b8e3-fac71b50334d->cfaa656d-c81a-4f2f-a28c-341f7791c7e5_30d4e7f5-43bf-4291-aaaf-1ecab3021044",
+        "type": "Relational",
+        "source": "c15d90fa-939c-45b9-b8e3-fac71b50334d",
+        "targetHandle": "foreign-key-handle-30d4e7f5-43bf-4291-aaaf-1ecab3021044",
+        "target": "cfaa656d-c81a-4f2f-a28c-341f7791c7e5",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "30d4e7f5-43bf-4291-aaaf-1ecab3021044",
+            "sourceTableId": "c15d90fa-939c-45b9-b8e3-fac71b50334d",
+            "columns": [
+              {
+                "id": "fk_e5bb76a1-6faa-4067-a6e6-8f6570d629cf",
+                "name": "MwST_ID",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "df0b53b0-80d3-4733-8606-ce87df60fee1->cfaa656d-c81a-4f2f-a28c-341f7791c7e5_be53b494-5ab6-422f-8e97-7fe48f70fce9",
+        "type": "Relational",
+        "source": "df0b53b0-80d3-4733-8606-ce87df60fee1",
+        "targetHandle": "foreign-key-handle-be53b494-5ab6-422f-8e97-7fe48f70fce9",
+        "target": "cfaa656d-c81a-4f2f-a28c-341f7791c7e5",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "be53b494-5ab6-422f-8e97-7fe48f70fce9",
+            "sourceTableId": "df0b53b0-80d3-4733-8606-ce87df60fee1",
+            "columns": []
+          }
+        }
+      },
+      {
+        "id": "cfaa656d-c81a-4f2f-a28c-341f7791c7e5->1a97a085-1024-4866-bb37-96acf27aa9d7_c676ed26-9d8e-4353-bf32-987228a839da",
+        "type": "Relational",
+        "source": "cfaa656d-c81a-4f2f-a28c-341f7791c7e5",
+        "targetHandle": "foreign-key-handle-c676ed26-9d8e-4353-bf32-987228a839da",
+        "target": "1a97a085-1024-4866-bb37-96acf27aa9d7",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "c676ed26-9d8e-4353-bf32-987228a839da",
+            "sourceTableId": "cfaa656d-c81a-4f2f-a28c-341f7791c7e5",
+            "columns": [
+              {
+                "id": "fk_76edeb15-d85b-4a9a-9669-f679bb93ffff",
+                "name": "RechnungsNr",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "2c3fb5b3-21ac-46ae-a24b-71ced5ac6d85->7759d8dc-777e-4ff1-b60e-96ea25487389_269643a7-e5c8-429e-8ad4-61a72f3e786f",
+        "type": "Relational",
+        "source": "2c3fb5b3-21ac-46ae-a24b-71ced5ac6d85",
+        "targetHandle": "foreign-key-handle-269643a7-e5c8-429e-8ad4-61a72f3e786f",
+        "target": "7759d8dc-777e-4ff1-b60e-96ea25487389",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "269643a7-e5c8-429e-8ad4-61a72f3e786f",
+            "sourceTableId": "2c3fb5b3-21ac-46ae-a24b-71ced5ac6d85",
+            "columns": [
+              {
+                "id": "fk_21226838-bbd5-44a9-ad2c-75ff139857b8",
+                "name": "PersNr",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "92d69d42-1a99-4e37-9220-ea811e08cd35->8e7049ea-bf19-471d-a499-18521695ecb2_50fe68d6-1a07-4b23-8225-4afcb35bb667",
+        "type": "Relational",
+        "source": "92d69d42-1a99-4e37-9220-ea811e08cd35",
+        "targetHandle": "foreign-key-handle-50fe68d6-1a07-4b23-8225-4afcb35bb667",
+        "target": "8e7049ea-bf19-471d-a499-18521695ecb2",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "50fe68d6-1a07-4b23-8225-4afcb35bb667",
+            "sourceTableId": "92d69d42-1a99-4e37-9220-ea811e08cd35",
+            "columns": []
+          }
+        }
+      },
+      {
+        "id": "69802b3e-ec5d-47a7-89df-3c3c43a907f7->8e7049ea-bf19-471d-a499-18521695ecb2_eb9431be-7c56-4e28-9947-74a651afd45c",
+        "type": "Relational",
+        "source": "69802b3e-ec5d-47a7-89df-3c3c43a907f7",
+        "targetHandle": "foreign-key-handle-eb9431be-7c56-4e28-9947-74a651afd45c",
+        "target": "8e7049ea-bf19-471d-a499-18521695ecb2",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "eb9431be-7c56-4e28-9947-74a651afd45c",
+            "sourceTableId": "69802b3e-ec5d-47a7-89df-3c3c43a907f7",
+            "columns": [
+              {
+                "id": "fk_e6bdf095-9be8-4a51-802c-41f69c1c62d2",
+                "name": "Zutaten_ID",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "92d69d42-1a99-4e37-9220-ea811e08cd35->94059280-c759-42a3-9a5f-4c6393d6b63e_9c99217e-e0d5-4733-84d9-62618bfb5e87",
+        "type": "Relational",
+        "source": "92d69d42-1a99-4e37-9220-ea811e08cd35",
+        "targetHandle": "foreign-key-handle-9c99217e-e0d5-4733-84d9-62618bfb5e87",
+        "target": "94059280-c759-42a3-9a5f-4c6393d6b63e",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "9c99217e-e0d5-4733-84d9-62618bfb5e87",
+            "sourceTableId": "92d69d42-1a99-4e37-9220-ea811e08cd35",
+            "columns": []
+          }
+        },
+        "selected": false
+      },
+      {
+        "id": "79b14e48-23d1-446e-b523-f495c341b3d4->94059280-c759-42a3-9a5f-4c6393d6b63e_308fe551-847d-498a-895b-907ec1fcfba1",
+        "type": "Relational",
+        "source": "79b14e48-23d1-446e-b523-f495c341b3d4",
+        "targetHandle": "foreign-key-handle-308fe551-847d-498a-895b-907ec1fcfba1",
+        "target": "94059280-c759-42a3-9a5f-4c6393d6b63e",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "308fe551-847d-498a-895b-907ec1fcfba1",
+            "sourceTableId": "79b14e48-23d1-446e-b523-f495c341b3d4",
+            "columns": []
+          }
+        }
+      },
+      {
+        "id": "fd350be0-331e-471a-ac66-7635ec6d16e3->1d97edc9-5480-4f2f-8721-e91ae1e3f2a2_276592ff-a10f-43a0-9083-558738f91de2",
+        "type": "Relational",
+        "source": "fd350be0-331e-471a-ac66-7635ec6d16e3",
+        "targetHandle": "foreign-key-handle-276592ff-a10f-43a0-9083-558738f91de2",
+        "target": "1d97edc9-5480-4f2f-8721-e91ae1e3f2a2",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "276592ff-a10f-43a0-9083-558738f91de2",
+            "sourceTableId": "fd350be0-331e-471a-ac66-7635ec6d16e3",
+            "columns": [
+              {
+                "id": "fk_dbe4d01a-f5da-41cf-869c-fb580e53add2",
+                "name": "Musterspeiseplan_ID",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "df0b53b0-80d3-4733-8606-ce87df60fee1->1d97edc9-5480-4f2f-8721-e91ae1e3f2a2_1ca852b2-31f0-4470-90d1-4bec3005e000",
+        "type": "Relational",
+        "source": "df0b53b0-80d3-4733-8606-ce87df60fee1",
+        "targetHandle": "foreign-key-handle-1ca852b2-31f0-4470-90d1-4bec3005e000",
+        "target": "1d97edc9-5480-4f2f-8721-e91ae1e3f2a2",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "1ca852b2-31f0-4470-90d1-4bec3005e000",
+            "sourceTableId": "df0b53b0-80d3-4733-8606-ce87df60fee1",
+            "columns": []
+          }
+        }
+      },
+      {
+        "id": "82f9d347-2100-4308-9529-a9f044c4f70e->09ea87f7-593b-4038-ad0b-27a5de44f77b_13164664-3baa-48d4-8cba-32a2eb0547d4",
+        "type": "Relational",
+        "source": "82f9d347-2100-4308-9529-a9f044c4f70e",
+        "targetHandle": "foreign-key-handle-13164664-3baa-48d4-8cba-32a2eb0547d4",
+        "target": "09ea87f7-593b-4038-ad0b-27a5de44f77b",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "13164664-3baa-48d4-8cba-32a2eb0547d4",
+            "sourceTableId": "82f9d347-2100-4308-9529-a9f044c4f70e",
+            "columns": [
+              {
+                "id": "fk_5496d4f7-f4d9-4f82-b69d-3edcc46177f2",
+                "name": "Element_ID",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "df0b53b0-80d3-4733-8606-ce87df60fee1->09ea87f7-593b-4038-ad0b-27a5de44f77b_91bd1f9a-693f-49df-b418-bef2b675dd28",
+        "type": "Relational",
+        "source": "df0b53b0-80d3-4733-8606-ce87df60fee1",
+        "targetHandle": "foreign-key-handle-91bd1f9a-693f-49df-b418-bef2b675dd28",
+        "target": "09ea87f7-593b-4038-ad0b-27a5de44f77b",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "91bd1f9a-693f-49df-b418-bef2b675dd28",
+            "sourceTableId": "df0b53b0-80d3-4733-8606-ce87df60fee1",
+            "columns": []
+          }
+        }
+      },
+      {
+        "id": "82f9d347-2100-4308-9529-a9f044c4f70e->e8e6f1bb-e28c-4242-8487-f9ca8f3f75c9_0facf481-bc29-4263-aa39-c212cb84f71e",
+        "type": "Relational",
+        "source": "82f9d347-2100-4308-9529-a9f044c4f70e",
+        "targetHandle": "foreign-key-handle-0facf481-bc29-4263-aa39-c212cb84f71e",
+        "target": "e8e6f1bb-e28c-4242-8487-f9ca8f3f75c9",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "0facf481-bc29-4263-aa39-c212cb84f71e",
+            "sourceTableId": "82f9d347-2100-4308-9529-a9f044c4f70e",
+            "columns": [
+              {
+                "id": "fk_5496d4f7-f4d9-4f82-b69d-3edcc46177f2",
+                "name": "Element_ID",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "8d0af287-d355-448c-9a2a-55aeeeea9e67->e8e6f1bb-e28c-4242-8487-f9ca8f3f75c9_d1628ae1-1710-4970-96be-95e821c661db",
+        "type": "Relational",
+        "source": "8d0af287-d355-448c-9a2a-55aeeeea9e67",
+        "targetHandle": "foreign-key-handle-d1628ae1-1710-4970-96be-95e821c661db",
+        "target": "e8e6f1bb-e28c-4242-8487-f9ca8f3f75c9",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "d1628ae1-1710-4970-96be-95e821c661db",
+            "sourceTableId": "8d0af287-d355-448c-9a2a-55aeeeea9e67",
+            "columns": [
+              {
+                "id": "fk_499a198e-f327-4a85-911c-e753568b3700",
+                "name": "SpeisenBezeichnung",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "e5bb2787-2cbd-4fff-b54c-2220176cd307->752351a1-99ae-46d0-ac43-587e456b93aa_cbf20a19-ad03-4852-8cb0-d1237181b380",
+        "type": "Relational",
+        "source": "e5bb2787-2cbd-4fff-b54c-2220176cd307",
+        "targetHandle": "foreign-key-handle-cbf20a19-ad03-4852-8cb0-d1237181b380",
+        "target": "752351a1-99ae-46d0-ac43-587e456b93aa",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "cbf20a19-ad03-4852-8cb0-d1237181b380",
+            "sourceTableId": "e5bb2787-2cbd-4fff-b54c-2220176cd307",
+            "columns": [
+              {
+                "id": "fk_3a61b0e2-229e-4c52-aa3f-136caa1397fb",
+                "name": "WochentagName",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "2c3fb5b3-21ac-46ae-a24b-71ced5ac6d85->752351a1-99ae-46d0-ac43-587e456b93aa_4b6127ca-14a9-4459-9771-b327ecd0e4ae",
+        "type": "Relational",
+        "source": "2c3fb5b3-21ac-46ae-a24b-71ced5ac6d85",
+        "targetHandle": "foreign-key-handle-4b6127ca-14a9-4459-9771-b327ecd0e4ae",
+        "target": "752351a1-99ae-46d0-ac43-587e456b93aa",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "4b6127ca-14a9-4459-9771-b327ecd0e4ae",
+            "sourceTableId": "2c3fb5b3-21ac-46ae-a24b-71ced5ac6d85",
+            "columns": [
+              {
+                "id": "fk_21226838-bbd5-44a9-ad2c-75ff139857b8",
+                "name": "PersNr",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "8d0af287-d355-448c-9a2a-55aeeeea9e67->388c5e86-13b6-4ab6-90ae-a78cad101fb5_e30dd726-8e1a-4272-bd80-5479f1a42318",
+        "type": "Relational",
+        "source": "8d0af287-d355-448c-9a2a-55aeeeea9e67",
+        "targetHandle": "foreign-key-handle-e30dd726-8e1a-4272-bd80-5479f1a42318",
+        "target": "388c5e86-13b6-4ab6-90ae-a78cad101fb5",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "e30dd726-8e1a-4272-bd80-5479f1a42318",
+            "sourceTableId": "8d0af287-d355-448c-9a2a-55aeeeea9e67",
+            "columns": [
+              {
+                "id": "fk_499a198e-f327-4a85-911c-e753568b3700",
+                "name": "SpeisenBezeichnung",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "fd350be0-331e-471a-ac66-7635ec6d16e3->388c5e86-13b6-4ab6-90ae-a78cad101fb5_13a77903-06b7-4d56-a3dc-f1472531a336",
+        "type": "Relational",
+        "source": "fd350be0-331e-471a-ac66-7635ec6d16e3",
+        "targetHandle": "foreign-key-handle-13a77903-06b7-4d56-a3dc-f1472531a336",
+        "target": "388c5e86-13b6-4ab6-90ae-a78cad101fb5",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "13a77903-06b7-4d56-a3dc-f1472531a336",
+            "sourceTableId": "fd350be0-331e-471a-ac66-7635ec6d16e3",
+            "columns": [
+              {
+                "id": "fk_dbe4d01a-f5da-41cf-869c-fb580e53add2",
+                "name": "Musterspeiseplan_ID",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "2c3fb5b3-21ac-46ae-a24b-71ced5ac6d85->4952b368-cc83-40e5-aad0-854a266e5752_40bfee16-48c6-47e5-95cc-9f98c88130eb",
+        "type": "Relational",
+        "source": "2c3fb5b3-21ac-46ae-a24b-71ced5ac6d85",
+        "targetHandle": "foreign-key-handle-40bfee16-48c6-47e5-95cc-9f98c88130eb",
+        "target": "4952b368-cc83-40e5-aad0-854a266e5752",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "40bfee16-48c6-47e5-95cc-9f98c88130eb",
+            "sourceTableId": "2c3fb5b3-21ac-46ae-a24b-71ced5ac6d85",
+            "columns": [
+              {
+                "id": "fk_21226838-bbd5-44a9-ad2c-75ff139857b8",
+                "name": "PersNr",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "8d0af287-d355-448c-9a2a-55aeeeea9e67->4952b368-cc83-40e5-aad0-854a266e5752_dff08749-0a16-463f-8943-37aa1b12d586",
+        "type": "Relational",
+        "source": "8d0af287-d355-448c-9a2a-55aeeeea9e67",
+        "targetHandle": "foreign-key-handle-dff08749-0a16-463f-8943-37aa1b12d586",
+        "target": "4952b368-cc83-40e5-aad0-854a266e5752",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "dff08749-0a16-463f-8943-37aa1b12d586",
+            "sourceTableId": "8d0af287-d355-448c-9a2a-55aeeeea9e67",
+            "columns": [
+              {
+                "id": "fk_499a198e-f327-4a85-911c-e753568b3700",
+                "name": "SpeisenBezeichnung",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "viewport": {
+      "x": -32.370983995642746,
+      "y": 1022.8199124825392,
+      "zoom": 0.6004017137426034
+    }
+  },
+  "name": "MS1DabaSL(4)-Relational Schema",
+  "folder": {
+    "name": "DabaSL",
+    "folderType": 2,
+    "parentFolder": {
+      "depth": 0,
+      "id": 467188,
+      "name": "Diagrams",
+      "folderType": 1
+    },
+    "depth": 1,
+    "id": 520559
+  },
+  "id": 774866,
+  "updatedAtTimestamp": 1797076756
+}

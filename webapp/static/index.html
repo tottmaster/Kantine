@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kantine – Datenpflege</title>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<div class="window">
+  <header class="titlebar">
+    <div class="lights" aria-hidden="true">
+      <span class="light red"></span><span class="light yellow"></span>
+      <span class="light green"></span>
+    </div>
+    <div class="title">Kantine – Datenpflege</div>
+    <div class="titlebar-actions">
+      <span id="dbinfo" class="badge">Verbindung wird geprüft …</span>
+      <button class="btn ghost" id="btn-reconnect" title="Verbindung und Schema neu laden">Neu verbinden</button>
+    </div>
+  </header>
+
+  <div class="body">
+    <nav class="sidebar">
+      <div class="side-search">
+        <input id="filter" type="search" placeholder="Tabelle suchen" autocomplete="off">
+      </div>
+      <div class="side-scroll">
+        <div id="groups"></div>
+      </div>
+      <div class="side-footer">
+        <div id="counts" class="muted"></div>
+      </div>
+    </nav>
+
+    <main class="content">
+      <div class="toolbar">
+        <div class="crumb">
+          <h1 id="table-title">–</h1>
+          <div id="table-meta" class="meta"></div>
+        </div>
+        <div class="toolbar-right">
+          <input id="search" type="search" placeholder="Zeilen durchsuchen  ( / )">
+          <button class="btn" id="btn-refresh">Aktualisieren</button>
+          <button class="btn primary" id="btn-new">Neu</button>
+        </div>
+      </div>
+
+      <section class="grid-wrap">
+        <table class="grid" id="grid">
+          <thead id="grid-head"></thead>
+          <tbody id="grid-body"></tbody>
+        </table>
+        <div id="empty" class="empty hidden"></div>
+      </section>
+
+      <footer class="statusbar">
+        <span id="status-left" class="muted"></span>
+        <span id="status-right" class="muted"></span>
+      </footer>
+    </main>
+  </div>
+
+  <aside class="sheet hidden" id="sheet">
+    <div class="sheet-head">
+      <div>
+        <div class="sheet-kicker" id="sheet-table">Datensatz</div>
+        <div class="sheet-title" id="sheet-title">Neuer Eintrag</div>
+      </div>
+      <button class="btn ghost icon" id="sheet-close" title="Schließen (Esc)">✕</button>
+    </div>
+    <div class="sheet-body" id="sheet-body"></div>
+    <div class="sheet-foot">
+      <button class="btn danger" id="sheet-delete">Löschen</button>
+      <div class="grow"></div>
+      <button class="btn ghost" id="sheet-reset">Zurücksetzen</button>
+      <button class="btn primary" id="sheet-save">Speichern</button>
+    </div>
+  </aside>
+
+  <section class="console hidden" id="console">
+    <div class="console-head">
+      <strong>SQL-Konsole</strong>
+      <select id="sql-presets">
+        <option value="">Eigene Abfrage</option>
+        <option value="counts">Zeilenzahlen je Tabelle</option>
+        <option value="regeln">Alle Regeln (PK, FK, UNIQUE, CHECK)</option>
+        <option value="abrechnung">Rechnungen mit Positionssumme</option>
+        <option value="plan">Speiseplan je Filiale und Tag</option>
+        <option value="karte">Speisekarte mit Kategorien</option>
+        <option value="personal">Personal mit Abteilung und Qualifikation</option>
+        <option value="luecken">Fehlende Zuordnungen</option>
+      </select>
+      <button class="btn ghost icon" id="console-close" title="Schließen">✕</button>
+    </div>
+    <textarea id="sql-input" spellcheck="false" placeholder="SELECT …  (Strg/Cmd + Enter ausführen)"></textarea>
+    <div class="console-result" id="console-result"></div>
+  </section>
+
+  <div class="fab" id="btn-console" title="SQL-Konsole öffnen">SQL</div>
+
+  <div class="toasts" id="toasts"></div>
+</div>
+
+<script src="/static/data.js"></script>
+<script src="/static/ui.js"></script>
+<script src="/static/sheet.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

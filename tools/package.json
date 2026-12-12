@@ -1,0 +1,12 @@
+{
+  "name": "kantine-testhelfer",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Lokale Helfer: PGlite als Ersatz-PostgreSQL, Validierung der SQL-Skripte, Browser-Smoketest.",
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "@electric-sql/pglite-socket": "^0.3.3",
+    "playwright": "^1.66.0"
+  }
+}
