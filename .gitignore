@@ -20,6 +20,9 @@ deploy/sicherung/
 shot-*.png
 *.out
 
+# personliche Notizen auf dem Arbeitsplatzrechner, bleiben lokal
+Opencode-Session.txt
+
 # LaTeX-Nebenprodukte
 *.aux
 *.log
