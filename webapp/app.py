@@ -3,10 +3,10 @@
 Start (Ubuntu, auf dem Server oder einem Arbeitsplatzrechner):
 
     pip install -r requirements.txt
-    PGHOST=192.168.5.88 PGDATABASE=kantine PGUSER=kantine PGPASSWORD=geheim \
-        uvicorn app:app --host 0.0.0.0 --port 8080
+    PGHOST=<db-host> PGDATABASE=kantine PGUSER=kantine PGPASSWORD=geheim \
+        uvicorn app:app --host 0.0.0.0 --port 8099
 
-Dann im Browser: http://<rechner>:8080/
+Dann im Browser: http://<rechner>:8099/
 """
 
 from __future__ import annotations

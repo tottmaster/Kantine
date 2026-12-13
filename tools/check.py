@@ -5,8 +5,8 @@ Voraussetzung:
   Oberflaeche uvicorn app:app auf 127.0.0.1:8123
 
 Die Umgebungsvariablen (PGHOST, PGPORT, ...) werden hier gesetzt, so wie sie
-auch die Oberflaeche braucht. Fuer den echten Server einfach auf
-PGHOST=192.168.5.88 und die passende Datenbank umstellen.
+auch die Oberflaeche braucht. Fuer den echten Server einfach auf PGHOST und
+die passende Datenbank umstellen.
 """
 import json
 import os

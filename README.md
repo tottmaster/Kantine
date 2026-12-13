@@ -21,22 +21,159 @@ man die Tabellen im Browser sinnvoll pflegen kann.
 | `deploy/` | Einsatzskripte fuer Ubuntu: Datenbank anlegen, Oberflaeche als Dauerdienst, Sicherung |
 | `tools/` | Prüfhelfer: lokale Ersatz-Datenbank, SQL-Validierung, API- und Browser-Tests |
 
-## 1. Datenbank einrichten
+## 1. Deployment auf dem Server
 
-Zieldatenbank ist PostgreSQL (Ubuntu-Server, Host `postgres-server` / `192.168.5.88`).
-Lokal funktioniert alles genauso mit einer normalen PostgreSQL-Instanz.
+Kurzfassung: **Repo klonen, dann `deploy/db-einrichten.sh`, dann `deploy/webapp-einrichten.sh`.**
+Beide Skripte liegen im Repo, laufen aus dem geklonten Ordner heraus und brauchen keine
+Vorkonfiguration – was sie anlegen, steht unten jeweils dabei.
 
-Am einfachsten auf dem Server selbst (als root bzw. mit sudo):
+**Zu Rechnername und Adresse:** die gehören nicht in diese Doku. Wo hier `<db-host>` steht,
+trägt man den eigenen Rechnernamen oder die IP der Datenbank ein; auf dem Server liegen sie
+später in `/etc/kantine-webapp.env` (nur root lesbar) und in `pg_hba.conf`.
+
+### Schritt 0 – Pakete (einmalig)
 
 ```bash
-cd /opt/kantine                       #beliebiges Verzeichnis mit diesem Repo
-./deploy/db-einrichten.sh --mit-testdaten --locale de_DE.UTF-8
-./deploy/db-einrichten.sh --pruefen   # zeigt Tabellen, Zeilenzahlen, Regelanzahl
+sudo apt update
+sudo apt install postgresql postgresql-client python3 python3-venv python3-pip
 ```
 
+### Schritt 1 – Repo auf den Server holen
+
+```bash
+sudo mkdir -p /opt
+sudo git clone https://github.com/tottmaster/Kantine.git /opt/kantine
+cd /opt/kantine
+```
+
+Der Ort ist freigestellt, nur die Struktur muss stimmen: `deploy/` und `Sql/` liegen eine
+Ebene unter dem Projektordner, dort suchen die Skripte. Das Repo ist öffentlich, ein
+Zugangstoken ist nicht nötig.
+
+### Schritt 2 – Datenbank anlegen und füllen
+
+`db-einrichten.sh` verbindet sich als Verwaltungsrolle `postgres` über den lokalen Socket.
+Am einfachsten läuft es deshalb, wenn man selbst als Linux-Benutzer `postgres` arbeitet
+(Anmeldung über `peer`, ohne Passwort):
+
+```bash
+sudo -u postgres /opt/kantine/deploy/db-einrichten.sh --mit-testdaten --locale de_DE.UTF-8
+```
+
+Das Skript fragt nach dem Passwort für die Rolle `kantine` – denselben Wert braucht Schritt 3
+noch einmal, oder man setzt ihn vorher über `KANTINE_PASSWORT`. Dann legt es Rolle, Datenbank
+und Rechte an, spielt `Sql/Kantine_Create_Tables_ohneCheck.sql` und `Sql/Kantine_Alter_Table.sql`
+ein, füllt mit `--mit-testdaten` die Tabellen und druckt am Ende die Zeilenzahlen aller 27
+Tabellen samt der Anzahl von CHECKs und Fremdschlüsseln. Jeder Schritt, der Daten löscht, wird
+abgefragt – für einen Durchlauf ohne Rückfragen `--ohne-nachfrage` anhängen. `--locale` setzt die
+Sortierung der Datenbank; die Locale muss dafür erzeugt sein (`sudo locale-gen de_DE.UTF-8`).
+Den Stand ansehen, ohne etwas zu ändern:
+
+```bash
+sudo -u postgres /opt/kantine/deploy/db-einrichten.sh --pruefen
+```
+
+### Schritt 3 – Weboberfläche als Dauerdienst
+
+```bash
+cd /opt/kantine
+sudo ./deploy/webapp-einrichten.sh --db-host <db-host> --db-name kantine \
+     --db-role kantine --host 0.0.0.0 --port 8099 --starten
+```
+
+Das Skript fragt das Datenbank-Passwort ab und macht damit einen Testlauf der Oberflaeche gegen
+die Datenbank. Passen Rechner oder Passwort nicht, bricht es ab – Zugangsdatei und Diener werden
+dann nicht geschrieben, die zuvor angelegte `.venv` bleibt allerdings stehen. Danach schreibt es
+`/etc/kantine-webapp.env` (nur für root lesbar), den Linux-Benutzer `kantine-webapp` und die Unit
+`/etc/systemd/system/kantine-webapp.service`. Mit `--starten` läuft die Oberfläche sofort und
+startet bei jedem Boot mit; ohne `--starten` bleibt sie angelegt und wartet auf
+`sudo systemctl start kantine-webapp`. Steht PostgreSQL auf demselben Rechner, ist
+`--db-host 127.0.0.1` die ruhigere Wahl; ganz ohne Diener arbeitet `--ohne-systemd`.
+
+### Schritt 4 – Kontrollieren
+
+```bash
+systemctl status kantine-webapp --no-pager
+journalctl -u kantine-webapp -n 40 --no-pager
+curl -s http://127.0.0.1:8099/api/health      # {"ok":true,"version":"PostgreSQL ..."}
+```
+
+Im Browser dann `http://<rechnername-des-servers>:8099/`. `--host 0.0.0.0` heißt: von allen
+Rechnern erreichbar (Standard ist `127.0.0.1`, also nur dieser Rechner). Falls eine Firewall
+mitläuft, den Port nur für das eigene Netz öffnen – `sudo ufw status` zeigt, ob überhaupt
+eine aktiv ist.
+
+### Wenn die Datenbank auf einem anderen Rechner läuft
+
+PostgreSQL von Debian/Ubuntu horcht standardmäßig nur auf der localhost-Adresse. Damit
+`<db-host>` von einem anderen Rechner aus erreichbar ist:
+
+```bash
+# /etc/postgresql/<version>/main/postgresql.conf
+listen_addresses = '*'
+# /etc/postgresql/<version>/main/pg_hba.conf – Netz der Oberfläche eintragen
+host    kantine    kantine    <netz>/24    scram-sha-256
+# danach
+sudo systemctl reload postgresql
+```
+
+Von Hand dasselbe Spiel wie in Schritt 2 – dann aber mit `-h <db-host>` und Passwort
+(`PGPASSWORD=... psql -h <db-host> -U kantine -d kantine ...`).
+
+### Änderungen aus dem Repo nachziehen
+
+```bash
+cd /opt/kantine
+sudo git pull --ff-only
+sudo systemctl restart kantine-webapp
+```
+
+Nur wenn der Testbestand neu eingespielt werden soll (das leert alle Tabellen):
+
+```bash
+sudo -u postgres ./deploy/db-einrichten.sh --nur-testdaten
+```
+
+`.venv/` und `deploy/sicherung/` stehen in `.gitignore` und bleiben beim `pull` unangetastet.
+Nach `webapp-einrichten.sh` gehört der Projektordner dem Dienstbenutzer `kantine-webapp`,
+deshalb meldet `git` sonst „dubious ownership" – einmal abstellen:
+
+```bash
+sudo git config --global --add safe.directory /opt/kantine
+```
+
+### Sicherung mit cron
+
+`db-sicherung.sh` schreibt einen `pg_dump -Fc` nach `deploy/sicherung/` und behält die letzten
+30 Läufe (Anzahl mit `--behalten`, zusätzlich lesbare `.sql` mit `--sql`). Als Linux-Benutzer
+`postgres` ist dafür kein Passwort nötig:
+
+```bash
+sudo mkdir -p /opt/kantine/deploy/sicherung
+sudo chown postgres:postgres /opt/kantine/deploy/sicherung
+sudo -u postgres crontab -e
+```
+
+und dort täglich um halb drei:
+
+```cron
+30 3 * * * /opt/kantine/deploy/db-sicherung.sh >> /var/log/kantine-sicherung.log 2>&1
+```
+
+Zurückspielen: `sudo -u postgres ./deploy/db-sicherung.sh --zurueck <datei> --leer`. Läuft
+das Sicherungsskript nicht als `postgres`, weicht man mit `--ausgabe <verzeichnis>` aus und
+trägt `--host <db-host> --role <verwaltungsrolle>` nach.
+
+## 2. Datenbank einrichten
+
+Zieldatenbank ist PostgreSQL auf einem Ubuntu-Server; lokal funktioniert alles genauso mit
+einer normalen PostgreSQL-Instanz. Oben läuft der Ablauf über `deploy/db-einrichten.sh` –
+dieser Abschnitt erklärt, was das Skript tut, und darunter stehen dieselben Schritte von
+Hand. Überall steht `<db-host>` als Platzhalter für den eigenen Datenbankrechner.
+
 Das Skript legt Rolle `kantine`, Datenbank `kantine` und die Rechte an, spielt dann
-`Sql/Kantine_Create_Tables_ohneCheck.sql` und `Sql/Kantine_Alter_Table.sql` ein und
-fragt vor jedem Schritt, der Daten loescht, nach. Weitere Varianten:
+`Sql/Kantine_Create_Tables_ohneCheck.sql` und `Sql/Kantine_Alter_Table.sql` ein und fragt
+vor jedem Schritt, der Daten löscht, nach. Weitere Varianten:
 
 | Aufruf | Wirkung |
 | --- | --- |
@@ -54,11 +191,11 @@ sudo -u postgres psql -c "CREATE USER kantine WITH PASSWORD 'geheim';"
 sudo -u postgres psql -c "GRANT ALL PRIVILEGES ON DATABASE kantine TO kantine;"
 sudo -u postgres psql -d kantine -c "ALTER SCHEMA public OWNER TO kantine;"
 
-psql -h 192.168.5.88 -U kantine -d kantine -v ON_ERROR_STOP=1 \
+psql -h <db-host> -U kantine -d kantine -v ON_ERROR_STOP=1 \
      -f Sql/Kantine_Create_Tables_ohneCheck.sql
-psql -h 192.168.5.88 -U kantine -d kantine -v ON_ERROR_STOP=1 \
+psql -h <db-host> -U kantine -d kantine -v ON_ERROR_STOP=1 \
      -f Sql/Kantine_Alter_Table.sql
-psql -h 192.168.5.88 -U kantine -d kantine -v ON_ERROR_STOP=1 \
+psql -h <db-host> -U kantine -d kantine -v ON_ERROR_STOP=1 \
      -f Sql/Kantine_Testdaten.sql
 ```
 
@@ -72,7 +209,7 @@ Statt der beiden DDL-Dateien kann auch nur `Sql/Kantine_Create_Tables.sql`
 `Sql/Kantine_Create_Tables_unveraendert.sql` ist die unveraenderte Vorlage aus der
 Vorlesung und dient nur dem Vergleich.
 
-## 2. Testdaten
+## 3. Testdaten
 
 `Sql/Kantine_Testdaten.sql` ist absichtlich klein genug, um von Hand nachgeprueft zu
 werden (27 Tabellen, gut 300 Zeilen), enthaelt aber die schwierigen Faelle:
@@ -103,16 +240,18 @@ die Reihenfolge: zuerst die Person anlegen, dann die Abteilung, dann die Person 
 die Abteilung setzen (in der Maske steht der Hinweis dazu). Vor dem Loeschen einer
 Person pruefen, ob eine Abteilung sie als Leitung nennt.
 
-## 3. Weboberfläche
+## 4. Weboberfläche
 
 FastAPI + psycopg2 auf der Serverseite, HTML/CSS/JS im Browser. Anmelden kann man
 sich nicht – die Oberflaeche also nur im internen Netz laufen lassen.
 
-Fuer den Dauereinsatz auf Ubuntu ein Skript (legt virtuelle Umgebung, Zugangsdatei
-`/etc/kantine-webapp.env` und den systemd-Dienst `kantine-webapp` an):
+Fuer den Dauereinsatz auf Ubuntu richtet `deploy/webapp-einrichten.sh` alles ein (virtuelle
+Umgebung, Zugangsdatei `/etc/kantine-webapp.env`, systemd-Dienst `kantine-webapp`): der
+komplette Ablauf mit allen Optionen steht in Abschnitt 1, Schritt 3. Kurzform:
 
 ```bash
-sudo ./deploy/webapp-einrichten.sh --db-host 192.168.5.88 --db-name kantine \
+cd /opt/kantine
+sudo ./deploy/webapp-einrichten.sh --db-host <db-host> --db-name kantine \
      --db-role kantine --host 0.0.0.0 --port 8099 --starten
 systemctl status kantine-webapp        # laeuft das?
 journalctl -u kantine-webapp -f        # Protokoll mitlesen
@@ -124,7 +263,7 @@ Von Hand dieselben Schritte:
 cd webapp
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-PGHOST=192.168.5.88 PGPORT=5432 PGDATABASE=kantine PGUSER=kantine PGPASSWORD=geheim \
+PGHOST=<db-host> PGPORT=5432 PGDATABASE=kantine PGUSER=kantine PGPASSWORD=geheim \
   PGSCHEMA=public uvicorn app:app --host 0.0.0.0 --port 8099
 ```
 
@@ -133,9 +272,10 @@ deshalb 8099 (oder 8123) nehmen.
 
 | Umgebungsvariable | Bedeutung | Standard |
 | --- | --- | --- |
-| `PGHOST`, `PGPORT`, `PGDATABASE`, `PGUSER`, `PGPASSWORD` | Verbindung, wie libpq sie kennt | – |
+| `PGHOST`, `PGPORT`, `PGDATABASE`, `PGUSER`, `PGPASSWORD` | Verbindung, wie libpq sie kennt | `PGHOST` `127.0.0.1`, `PGPORT` `5432`, `PGDATABASE`/`PGUSER` `kantine` |
 | `PGSCHEMA` | Schema mit den Kantine-Tabellen | `public` |
 | `DDL_FILE` | DDL-Datei nur fuer die Schreibweise der Anzeigenamen | `Sql/Kantine_Create_Tables_ohneCheck.sql` |
+| `KANTINE_PORT`, `KANTINE_BIND` | nur in der Zugangsdatei: Port und Adresse fuer den Diener | `8099`, `127.0.0.1` |
 
 Der Diener, den das Skript schreibt (`/etc/systemd/system/kantine-webapp.service`) –
 Passwort steht in `/etc/kantine-webapp.env` (nur root lesbar), nicht in der Unit-Datei:
@@ -162,12 +302,8 @@ WantedBy=multi-user.target
 Zurueck zum Datenbestand: `deploy/db-sicherung.sh` schreibt einen `pg_dump`-Lauf nach
 `deploy/sicherung/` (ist in `.gitignore`), auf Wunsch auch als lesbare `.sql`-Datei, und
 haelt die letzten 30 Laeufe bereit. Zurueckspielen mit
-`./deploy/db-sicherung.sh --zurueck <datei> --leer`. Für eine regelmäßige Sicherung
-eine Zeile in `crontab -e` eintragen, zum Beispiel taeglich um halb drei:
-
-```cron
-30 3 * * * /opt/kantine/deploy/db-sicherung.sh --dbname kantine --sql >/dev/null
-```
+`./deploy/db-sicherung.sh --zurueck <datei> --leer`. Wie der cron-Tag fuer eine
+regelmäßige Sicherung eingetragen wird, steht in Abschnitt 1 unter „Sicherung mit cron".
 
 Was die Oberflaeche kann:
 
@@ -189,15 +325,15 @@ Was die Oberflaeche kann:
 * Alt + hoch / runter schaltet in der Maske zur vorherigen / naechsten Zeile des Rasters
 * abgelehnte Aenderungen werden mit Fachtext, Regelname und SQLSTATE gezeigt statt
   nur mit der PostgreSQL-Meldung
-* SQL-Konsole mit sieben fertigen Auswertungen (Groessen, Regeln, Abrechnung,
-  Wochenplan, Speisekarte, Personal, fehlende Daten)
+* SQL-Konsole mit sechs fertigen Auswertungen: Zeilenzahlen je Tabelle, alle Regeln,
+  Abrechnung, Wochenplan, Speisekarte, Personal und fehlende Zuordnungen
 * "Neu verbinden" holt Schema und Verbindung frisch, falls der Server neu gestartet wurde
 
 Anzeigename und Beschriftungen kommen aus der DDL-Datei, weil PostgreSQL alle
 Bezeichner in Kleinschreibung umwandelt – in der Maske steht wieder
 `Abteilungskennung`, in der Datenbank bleibt `abteilungskennung`.
 
-## 4. Prüfhelfer in `tools/`
+## 5. Prüfhelfer in `tools/`
 
 Setzen eine laufende Datenbank und (fuer zwei Stufen) eine laufende Oberflaeche
 voraus. Die Ersatz-Datenbank ist PGlite (PostgreSQL als WASM, laeuft ohne Server):
@@ -224,7 +360,7 @@ Fuer `smoke.mjs` einmal `npx playwright install chromium` ausfuehren.
 Testdaten-Datei (Teile ohne Umlaute, Zusammenfuegen mit Umlauten). Fuer den Betrieb
 sind sie nicht noetig.
 
-## 5. Bekannte Grenzen
+## 6. Bekannte Grenzen
 
 * `Zubereiten` hat `PersNr` als Primary Key – pro Person genau ein Speiseplan.
 * `SPEISE` haengt an einer `RECHNUNGSPOSITION`: erst Rechnung und Position anlegen,

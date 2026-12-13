@@ -1,7 +1,7 @@
 -- =====================================================================
 -- Kantine - Testdatensatz (PostgreSQL 13+), eigenstaendig ausfuehrbar
 --
--- Ausfuehrungsreihenfolge (PostgreSQL auf 192.168.5.88):
+-- Ausfuehrungsreihenfolge (PostgreSQL):
 --   1. Kantine_Create_Tables_ohneCheck.sql   Tabellen + FK, ohne CHECK
 --   2. Kantine_Alter_Table.sql               9 CHECK-Bedingungen
 --   3. Kantine_Testdaten.sql                 (diese Datei)

@@ -19,6 +19,8 @@
 #   --benutzer kantine-webapp   Linux-Benutzer, der laeuft (wird angelegt)
 #   --verzeichnis PFAD          Projektordner (Standard: Ordner ueber deploy/)
 #   --db-host / --db-port / --db-name / --db-role   Angaben zur Datenbank
+#                               (--db-host ist Pflicht, wenn PostgreSQL nicht
+#                                auf demselben Rechner laeuft; Standard 127.0.0.1)
 #   --passwort                  Passwort des Datenbankbenutzers; ohne diese
 #                               Option wird es nachgefragt
 #   --starten                   systemd: sofort starten und beim Booten aktivieren
@@ -36,7 +38,7 @@ UMGEBUNG="$VERZEICHNIS/.venv"
 PORT="8099"
 BINDHOST="127.0.0.1"
 BENUTZER="kantine-webapp"
-DB_HOST="postgres-server"
+DB_HOST="${PGHOST:-127.0.0.1}"
 DB_PORT="5432"
 DB_NAME="kantine"
 DB_ROLE="kantine"
@@ -44,7 +46,7 @@ PASSWORT="${KANTINE_PASSWORT:-}"
 STARTEN=0
 MIT_SYSTEMD=1
 
-function usage() { sed -n '2,28p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; }
+function usage() { sed -n '2,30p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; }
 
 while [[ $# -gt 0 ]]; do
   case "$1" in

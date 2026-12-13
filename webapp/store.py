@@ -1,9 +1,10 @@
 """Datenbankanbindung und Schema-Introspection fuer die Kantine-Oberflaeche.
 
-Die Konfiguration erfolgt ueber Umgebungsvariablen (Standardwerte passen zum
-Ubuntu-Server 192.168.5.88):
+Die Konfiguration erfolgt ueber Umgebungsvariablen. Rechnername und Adresse der
+Datenbank stehen nicht im Code, sie kommen aus der Umgebung bzw. bei systemd aus
+/etc/kantine-webapp.env:
 
-    PGHOST     postgres-server | 192.168.5.88   (Standard: 192.168.5.88)
+    PGHOST     Rechnername oder IP des Datenbankservers (Standard: 127.0.0.1)
     PGPORT     5432
     PGDATABASE kantine
     PGUSER     kantine
@@ -101,7 +102,7 @@ def error_hint(code: str, constraint: str = "", detail: str = "",
 
 def conn_params() -> dict:
     return {
-        "host": os.environ.get("PGHOST", "192.168.5.88"),
+        "host": os.environ.get("PGHOST", "127.0.0.1"),
         "port": int(os.environ.get("PGPORT", "5432")),
         "dbname": os.environ.get("PGDATABASE", "kantine"),
         "user": os.environ.get("PGUSER", "kantine"),
