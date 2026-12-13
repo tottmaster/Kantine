@@ -41,6 +41,14 @@
         </div>
         <div class="toolbar-right">
           <input id="search" type="search" placeholder="Zeilen durchsuchen  ( / )">
+          <select id="limit" title="Wie viele Zeilen auf einmal gezeigt werden">
+            <option value="50">50 Zeilen</option>
+            <option value="100">100 Zeilen</option>
+            <option value="250" selected>250 Zeilen</option>
+            <option value="500">500 Zeilen</option>
+            <option value="1000">1000 Zeilen</option>
+          </select>
+          <button class="btn" id="btn-csv" title="Gerade sichtbare Tabelle als Datei herunterladen">CSV</button>
           <button class="btn" id="btn-refresh">Aktualisieren</button>
           <button class="btn primary" id="btn-new">Neu</button>
         </div>
@@ -56,6 +64,8 @@
 
       <footer class="statusbar">
         <span id="status-left" class="muted"></span>
+        <button class="btn klein hidden" id="btn-more" title="Weitere Zeilen dieser Tabelle laden">mehr Zeilen laden</button>
+        <span class="grow"></span>
         <span id="status-right" class="muted"></span>
       </footer>
     </main>

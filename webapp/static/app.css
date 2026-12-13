@@ -118,6 +118,8 @@ input:focus-visible, select:focus-visible, textarea:focus-visible,
 .btn.ghost { background: transparent; border-color: transparent; box-shadow: none; }
 .btn.ghost:hover { background: rgba(0, 0, 0, .06); }
 .btn.icon { padding: 4px 8px; }
+.btn.klein { padding: 2px 9px; font-size: 12px; border-radius: 7px; }
+select#limit { padding: 5px 8px; }
 
 /* --------------------------------------------------------------- Raster */
 .grid-wrap { flex: 1; overflow: auto; background: var(--panel); }
@@ -173,6 +175,10 @@ table.grid { border-collapse: separate; border-spacing: 0; width: 100%; }
 .field .req { color: var(--danger); }
 .field input, .field select, .field textarea { width: 100%; }
 .field textarea { min-height: 62px; resize: vertical; }
+.field.invalid input, .field.invalid select, .field.invalid textarea {
+  border-color: var(--danger); background: rgba(215, 0, 21, .05);
+}
+.field .fehler { font-size: 11px; color: var(--danger); margin-top: 3px; }
 .hint { font-size: 11px; color: var(--text-2); margin-top: 3px; }
 .hinweis {
   font-size: 12px; margin: 0 0 12px; padding: 8px 10px; border-radius: 8px;
@@ -230,3 +236,10 @@ table.mini td, table.mini th { border-bottom: 1px solid var(--line); padding: 3p
 .toast.bad { background: rgba(140, 0, 10, .94); }
 .toast.good { background: rgba(20, 97, 42, .94); }
 .toast b { display: block; margin-bottom: 2px; }
+/* Toast mit Knopf (z. B. "Geloescht rueckgaengig machen") */
+.toast.aktion { pointer-events: auto; }
+.toast.aktion button {
+  font: inherit; margin-top: 6px; padding: 3px 10px; border-radius: 7px; cursor: pointer;
+  background: rgba(255, 255, 255, .16); color: #fff; border: 1px solid rgba(255, 255, 255, .35);
+}
+.toast.aktion button:hover { background: rgba(255, 255, 255, .28); }

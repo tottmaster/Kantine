@@ -52,6 +52,11 @@ async function openSheet(row) {
   const tableName = S.table;
   const meta = S.tables[tableName];
   sheetState = { table: tableName, row: row || null, isNew: !row, fields: {} };
+  // Position der Zeile im Raster merken, damit Alt + hoch/runter weiterblaettert.
+  const schluessel = meta.primary_key || [];
+  S.rowIndex = (row && schluessel.length)
+    ? S.rows.findIndex((r) => schluessel.every((c) => String(r[c]) === String(row[c])))
+    : -1;
 
   $('#sheet-table').textContent = tableLabel(tableName);
   $('#sheet-title').textContent = sheetState.isNew
@@ -217,14 +222,78 @@ function collectValues() {
       f.composite.forEach((c, i) => { values[c] = parts[i] === undefined ? null : parts[i]; });
       continue;
     }
-    const raw = f.control.value;
-    values[name] = (raw === '' || raw === null) ? null : raw;
+    let raw = f.control.value;
+    if (raw === '' || raw === null) {
+      values[name] = null;
+    } else if (isNumeric(f.col.type)) {
+      // Deutsche Eingabe erlauben: 1.234,5 -> 1234.5 (PostgreSQL kennt nur den Punkt)
+      raw = String(raw).trim().replace(/\s|_/g, '');
+      if (raw.includes(',')) raw = raw.replace(/\./g, '').replace(',', '.');
+      values[name] = raw;
+    } else {
+      values[name] = raw;
+    }
   }
   return values;
 }
 
+// Vor dem Absenden selbst nachsehen: Pflichtfelder, Zahlenform, Ganzahligkeit.
+// Das erspart den Umweg ueber die Datenbankmeldung und zeigt den Fehler am Feld.
+function pruefeWerte() {
+  const probleme = [];
+  const felder = [];
+  for (const [name, f] of Object.entries(sheetState.fields)) {
+    const gruppe = f.control.closest('.field');
+    if (gruppe) {
+      gruppe.classList.remove('invalid');
+      const weg = gruppe.querySelector('.fehler');
+      if (weg) weg.remove();
+    }
+    if (f.isMember) continue;
+    const roh = f.control.value;
+    const leer = roh === '' || roh === null;
+    const meldungen = [];
+    if (leer) {
+      if (!f.col.nullable) meldungen.push('darf nicht leer sein');
+    } else if (isNumeric(f.col.type)) {
+      const zahl = String(roh).trim().replace(/\s|_/g, '');
+      const sauber = zahl.includes(',') ? zahl.replace(/\./g, '').replace(',', '.') : zahl;
+      if (!/^[+-]?\d*\.?\d*$/.test(sauber) || sauber === '' || sauber === '.') {
+        meldungen.push('bitte eine Zahl eingeben (Komma als Dezimalzeichen erlaubt)');
+      } else if (/integer|int2|int4|int8|serial/i.test(f.col.type) && sauber.includes('.')) {
+        meldungen.push('diese Spalte nimmt nur ganze Zahlen');
+      }
+    }
+    if (meldungen.length) {
+      probleme.push(`${colLabel(S.tables[sheetState.table], name)}: ${meldungen.join(', ')}`);
+      if (gruppe) {
+        gruppe.classList.add('invalid');
+        gruppe.append(el('div', { class: 'fehler' }, meldungen.join(' · ')));
+      }
+      felder.push(f.control);
+    }
+  }
+  return { probleme, felder };
+}
+
+function zeigeEingabefehler(dieFehler) {
+  const alte = $('#sheet-body').querySelector('.alert');
+  if (alte) alte.remove();
+  const box = el('div', { class: 'alert' },
+    'Speichern abgebrochen – bitte eingeben: ' + dieFehler.probleme.join('; '));
+  $('#sheet-body').prepend(box);
+  box.scrollIntoView({ block: 'nearest' });
+  if (dieFehler.felder.length) dieFehler.felder[0].focus();
+  toast('Eingabe prüfen', dieFehler.probleme.join('; '), 'bad');
+}
+
 async function saveSheet() {
   const tableName = sheetState.table;
+  const fehler = pruefeWerte();
+  if (fehler.probleme.length) {
+    zeigeEingabefehler(fehler);
+    return;
+  }
   const pk = {};
   for (const c of S.tables[tableName].primary_key) pk[c] = sheetState.row
     ? sheetState.row[c] : null;
@@ -267,15 +336,28 @@ function showSheetError(err) {
 async function deleteSheet() {
   const tableName = sheetState.table;
   const pk = pickKeys(sheetState.row, S.tables[tableName].primary_key);
+  const vorher = { ...sheetState.row };
   const label = Object.entries(pk).map(([k, v]) => `${k} = ${v}`).join(' · ');
-  if (!confirm(`Zeile aus ${tableName} löschen?\n${label}\n\n`
+  if (!confirm(`Zeile aus ${tableLabel(tableName)} löschen?\n${label}\n\n`
     + 'Abhängige Zeilen werden von der Datenbank blockiert (oder mitgelöscht, '
-    + 'wenn ON DELETE CASCADE gesetzt ist).')) return;
+    + 'wenn ON DELETE CASCADE gesetzt ist). Über „rückgängig machen“ im Toast '
+    + 'ist die Zeile kurz danach wieder da – mitgelöschte Kinder aber nicht.')) return;
   try {
     await post('/api/delete', { table: tableName, pk });
-    toast('Gelöscht', `${tableName}: ${label}`, 'good');
     closeSheet();
+    await refreshCounts();
     await reloadGrid();
+    toastAktion('Gelöscht', `${tableLabel(tableName)}: ${label}`, 'rückgängig machen',
+      async () => {
+        try {
+          await post('/api/insert', { table: tableName, values: vorher });
+          toast('Wiederhergestellt', `${tableLabel(tableName)}: ${label}`, 'good');
+          await refreshCounts();
+          await reloadGrid();
+        } catch (err) {
+          toast('Wiederherstellen fehlgeschlagen', dbErrorToText(err), 'bad');
+        }
+      }, 'good');
   } catch (err) {
     showSheetError(err);
   }

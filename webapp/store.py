@@ -13,6 +13,8 @@ Ubuntu-Server 192.168.5.88):
 
 from __future__ import annotations
 
+import csv
+import io
 import os
 import pathlib
 import re
@@ -416,6 +418,21 @@ class Store:
                 "column_labels": {c["name"]: c["label"] for c in meta["columns"]},
                 "rows": data, "total": total[0]["n"],
                 "primary_key": meta["primary_key"]}
+
+    def csv_text(self, table: str, search: str = "", order: str = "",
+                 limit: int = 20000) -> tuple[str, str]:
+        """Tabelle als CSV-Text (Semikolon-getrennt, UTF-8-BOM fuer Excel).
+
+        Rueckgabe: (tabellenname, text)"""
+        daten = self.rows(table, search=search, limit=limit, order=order)
+        puffer = io.StringIO(newline="")
+        puffer.write("\ufeff")
+        schreiber = csv.writer(puffer, delimiter=";", lineterminator="\r\n")
+        schreiber.writerow([self.column(table, c)["label"] for c in daten["columns"]])
+        for zeile in daten["rows"]:
+            schreiber.writerow(["" if zeile.get(c) is None else str(zeile[c])
+                                for c in daten["columns"]])
+        return daten["table"], puffer.getvalue()
 
     def _col_meta(self, table: str, column: str) -> dict:
         return self.column(table, column)

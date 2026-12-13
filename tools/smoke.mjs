@@ -3,6 +3,7 @@
  * Loeschen und alle SQL-Vorlagen. Meldungen der Konsole werden gesammelt.
  */
 import { chromium } from 'playwright';
+import { readFileSync } from 'node:fs';
 
 const BASE = process.env.UI_URL || 'http://127.0.0.1:8123';
 const MARKENNAME = `SMOKE-${Date.now().toString().slice(-6)}`;
@@ -138,7 +139,7 @@ duldung = true;
 await page.locator('#sheet-close').click();
 sauber('Regelverstoss');
 
-// ---- Zeile wieder loeschen ------------------------------------------------
+// ---- Zeile loeschen und rueckgaengig machen ---------------------------------
 await klick('[data-table="kategorie"]');
 await page.fill('#search', MARKENNAME);
 await page.waitForTimeout(900);
@@ -148,9 +149,101 @@ await klick('#sheet-delete');
 await page.waitForTimeout(900);
 console.log('Treffer nach Loeschen:', await page.locator('#grid-body tr').count());
 if (await page.locator('#grid-body tr').count() !== 0) probleme.push('Zeile nicht geloescht');
+const rueckholKnopf = page.locator('.toast.aktion button');
+console.log('Ruehol-Knopf im Toast sichtbar:',
+  await rueckholKnopf.first().isVisible().catch(() => false));
+await rueckholKnopf.first().click();
+await page.waitForTimeout(1500);
+const wieder = await befehl(
+  `SELECT kategoriename FROM kategorie WHERE kategoriename = '${MARKENNAME}'`);
+console.log('Nach Zurueckholen wieder da:', JSON.stringify(wieder.rows));
+if (wieder.rows.length !== 1) probleme.push('Zurueckholen ohne Wirkung');
+await page.screenshot({ path: 'shot-14-rueckgeholt.png', fullPage: true });
+sauber('Loeschen und Zurueckholen');
+
+// ---- Ende aufraeumen: dieselbe Zeile nochmal loeschen -----------------------
+await page.locator('#grid-body tr').first().click();
+await page.waitForTimeout(900);
+await klick('#sheet-delete');
+await page.waitForTimeout(900);
+if ((await befehl(`SELECT kategoriename FROM kategorie WHERE kategoriename = '${MARKENNAME}'`))
+  .rows.length !== 0) probleme.push('endgueltiges Loeschen ohne Wirkung');
 await page.fill('#search', '');
 await page.waitForTimeout(600);
-sauber('Loeschen');
+sauber('endgueltig loeschen');
+
+// ---- Anzeigegrenze, "mehr laden", CSV-Datei ---------------------------------
+// Genuegend Zeilen zum Fuellen der Anzeige anlegen (werden hinterher geloescht).
+await befehl(`DELETE FROM kategorie WHERE kategoriename LIKE 'SMOKE-G%'`);
+const fuellen = await befehl(`INSERT INTO kategorie (kategoriename, kategriebeschreibung)
+  SELECT 'SMOKE-G' || i, 'fuellt die Anzeige' FROM generate_series(1, 60) i`);
+console.log('Zusaetzliche Kategorien:', JSON.stringify(fuellen.rowcount));
+await klick('[data-table="kategorie"]');
+await page.waitForTimeout(1200);
+const bestand = Number((await befehl('SELECT count(*) AS n FROM kategorie')).rows[0].n);
+console.log('Kategorien insgesamt:', bestand);
+await page.selectOption('#limit', '50');
+await page.waitForTimeout(1500);
+const gezigt = await page.locator('#grid-body tr').count();
+const knopfMehr = await page.locator('#btn-more').isVisible();
+console.log('Bei Grenze 50:', gezigt, 'Zeilen | "mehr laden" sichtbar:', knopfMehr,
+  '|', await page.locator('#status-left').textContent());
+if (gezigt > 50) probleme.push('Anzeigegrenze wirkt nicht');
+if (bestand > 50 && !knopfMehr) probleme.push('"mehr laden" fehlt');
+await klick('#btn-more');
+await page.waitForTimeout(1500);
+const danach = await page.locator('#grid-body tr').count();
+console.log('Nach "mehr laden":', danach, 'Zeilen |', await page.locator('#status-left').textContent());
+if (danach <= gezigt) probleme.push('"mehr laden" ohne Wirkung');
+await page.selectOption('#limit', '250');
+await page.waitForTimeout(1200);
+
+const [download] = await Promise.all([
+  page.waitForEvent('download', { timeout: 15000 }),
+  page.click('#btn-csv'),
+]);
+const datei = await download.path();
+const inhalts = readFileSync(datei, 'utf8').replace(/^\uFEFF/, '').trim().split(/\r?\n/);
+console.log('CSV-Datei:', download.suggestedFilename(), '| Kopf:', inhalts[0].slice(0, 90),
+  '| Zeilen:', inhalts.length);
+if (!download.suggestedFilename().endsWith('.csv')) probleme.push('CSV-Dateiname fehlt');
+if (inhalts.length !== bestand + 1) probleme.push('CSV hat nicht alle Zeilen');
+await page.screenshot({ path: 'shot-15-csv.png', fullPage: true });
+await befehl(`DELETE FROM kategorie WHERE kategoriename LIKE 'SMOKE-G%'`);
+await klick('#btn-refresh');
+sauber('Anzeigegrenze und CSV');
+
+// ---- Eingabepruefung vor dem Absenden ---------------------------------------
+await klick('[data-table="kategorie"]');
+await klick('#btn-new');
+await page.waitForSelector('#sheet-body .field');
+await klick('#sheet-save');
+const fehlend = await page.locator('#sheet-body .alert').first().innerText().catch(() => '');
+const markiert = await page.locator('#sheet-body .field.invalid').count();
+console.log('Pflichtfeldpruefung:', (fehlend || '(keine Meldung)').slice(0, 170),
+  '| markierte Felder:', markiert);
+if (!/Speichern abgebrochen/.test(fehlend)) probleme.push('Pflichtfeld ohne Vorpruefung');
+if (!markiert) probleme.push('Fehlerfeld nicht markiert');
+await page.screenshot({ path: 'shot-16-eingabe.png', fullPage: true });
+await klick('#sheet-close');
+
+await klick('[data-table="angestellte"]');
+await klick('#btn-new');
+await page.waitForSelector('#sheet-body .field');
+await page.fill('[name=persnr]', '1030.5');
+await page.fill('[name=name]', 'Testperson');
+await page.fill('[name=vorname]', 'Ganz');
+await page.fill('[name=einstellungsdatum]', '2024-03-01');
+await page.selectOption('[name=abteilungskennung]', '1');
+await klick('#sheet-save');
+const ganzzahl = await page.locator('#sheet-body .alert').first().innerText().catch(() => '');
+console.log('Ganzzahligkeit:', (ganzzahl || '(keine Meldung)').slice(0, 170));
+if (!/ganze Zahlen/.test(ganzzahl)) probleme.push('Dezimalwert nicht abgefangen');
+const haeufung = await befehl('SELECT count(*) AS n FROM angestellte WHERE persnr = 1030');
+console.log('Zeile 1030 trotz Vorpruefung angelegt?', JSON.stringify(haeufung.rows));
+if (Number(haeufung.rows[0].n) !== 0) probleme.push('trotz Vorpruefung gespeichert');
+await klick('#sheet-close');
+sauber('Eingabepruefung');
 
 // ---- SQL-Konsole: jede Vorlage ausfuehren ---------------------------------
 await klick('#btn-console');

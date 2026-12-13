@@ -9,7 +9,9 @@ var S = {
   columns: [],
   total: 0,
   search: '',
+  limit: 250,
   sortColumn: '',
+  rowIndex: -1,      // Position der offenen Zeile im Raster (fuer hoch/runter)
   candidates: {},    // Cache fuer Fremdschluessel-Auswahllisten
   metaLine: ''
 };
@@ -100,7 +102,7 @@ async function selectTable(name) {
 async function reloadGrid() {
   if (!S.table) return;
   const params = new URLSearchParams({
-    table: S.table, search: S.search, limit: '1000'
+    table: S.table, search: S.search, limit: String(S.limit)
   });
   if (S.sortColumn) params.set('order', S.sortColumn);
   let data;
@@ -140,8 +142,8 @@ function renderGrid() {
 
   const body = $('#grid-body');
   body.textContent = '';
-  for (const row of S.rows) {
-    const tr = el('tr', { onclick: () => openSheet(row) });
+  S.rows.forEach((row, nr) => {
+    const tr = el('tr', { onclick: () => { S.rowIndex = nr; openSheet(row); } });
     for (const col of S.columns) {
       const info = (meta.columns || []).find((c) => c.name === col) || {};
       const shown = fmt(row[col], info.type);
@@ -155,13 +157,17 @@ function renderGrid() {
       tr.append(td);
     }
     body.append(tr);
-  }
+  });
   $('#empty').classList.toggle('hidden', S.rows.length > 0);
   $('#empty').textContent = S.search
     ? `Keine Zeile passt zu „${S.search}“`
     : 'Tabelle ist leer – mit „Neu“ ersten Datensatz anlegen';
+  const wenigerZeilenDa = S.rows.length < S.total;
+  $('#btn-more').classList.toggle('hidden', !wenigerZeilenDa);
   $('#status-left').textContent =
-    `${S.rows.length} von ${S.total} Zeilen` + (S.search ? ` · Suche „${S.search}“` : '');
+    `${S.rows.length} von ${S.total} Zeilen`
+    + (wenigerZeilenDa ? ` (Anzeige auf ${S.limit} begrenzt)` : '')
+    + (S.search ? ` · Suche „${S.search}“` : '');
   $('#status-right').textContent =
     (meta.primary_key.length
       ? 'Primärschlüssel: ' + meta.primary_key.map((c) => colLabel(meta, c)).join(', ')
@@ -176,6 +182,40 @@ async function createNew() {
     return;
   }
   await openSheet(null);
+}
+
+// Im Raster eine Zeile hoch oder runter schalten (Alt + Pfeiltaste).
+function zeileWechseln(schritte) {
+  if ($('#sheet').classList.contains('hidden') || S.rowIndex < 0) return false;
+  const nr = S.rowIndex + schritte;
+  if (nr < 0 || nr >= S.rows.length) return false;
+  S.rowIndex = nr;
+  openSheet(S.rows[nr]);
+  const zeile = $('#grid-body').children[nr];
+  if (zeile) zeile.scrollIntoView({ block: 'nearest' });
+  return true;
+}
+
+// Die gerade sichtbare Ansicht (Tabelle, Suche, Sortierung) als Datei holen.
+function csvHerunterladen() {
+  if (!S.table) return;
+  const params = new URLSearchParams({
+    table: S.table, search: S.search, limit: '20000'
+  });
+  if (S.sortColumn) params.set('order', S.sortColumn);
+  window.location = `/api/csv?${params}`;
+  toast('CSV', `${tableLabel(S.table)} wird heruntergeladen`);
+}
+
+function groezerLaden() {
+  const stufen = [50, 100, 250, 500, 1000, 5000];
+  S.limit = stufen.find((s) => s > S.limit) || 5000;
+  const feld = $('#limit');
+  if (![...feld.options].some((o) => Number(o.value) === S.limit)) {
+    feld.append(el('option', { value: String(S.limit) }, `${S.limit} Zeilen`));
+  }
+  feld.value = String(S.limit);
+  reloadGrid();
 }
 
 // ---------------------------------------------------------------- Konsole
@@ -232,6 +272,12 @@ $('#btn-reconnect').addEventListener('click', async () => {
   } catch (err) { toast('Neu verbinden', dbErrorToText(err), 'bad'); }
 });
 $('#btn-console').addEventListener('click', () => toggleConsole(true));
+$('#btn-csv').addEventListener('click', csvHerunterladen);
+$('#btn-more').addEventListener('click', groezerLaden);
+$('#limit').addEventListener('change', (ev) => {
+  S.limit = Number(ev.target.value) || 250;
+  reloadGrid();
+});
 $('#console-close').addEventListener('click', () => toggleConsole(false));
 $('#sql-presets').addEventListener('change', (ev) => {
   const key = ev.target.value;
@@ -258,6 +304,9 @@ document.addEventListener('keydown', (ev) => {
     $('#search').focus();
   }
   if (meta && ev.key === 'k') { ev.preventDefault(); toggleConsole(); }
+  if (ev.altKey && (ev.key === 'ArrowDown' || ev.key === 'ArrowUp')) {
+    if (zeileWechseln(ev.key === 'ArrowDown' ? 1 : -1)) ev.preventDefault();
+  }
 });
 
 boot();

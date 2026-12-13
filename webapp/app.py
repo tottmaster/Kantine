@@ -14,7 +14,7 @@ from __future__ import annotations
 import pathlib
 
 from fastapi import FastAPI, Query, Request
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 
 from store import DbError, conn_params, schema_name, store
@@ -108,6 +108,19 @@ def rows(table: str, search: str = "", limit: int = Query(500, le=5000),
 def candidates(table: str, column: str, limit: int = Query(500, le=2000)):
     try:
         return {"ok": True, "candidates": store.candidates(table, column, limit)}
+    except DbError as exc:
+        return err(exc)
+
+
+@app.get("/api/csv")
+def csv_export(table: str, search: str = "", order: str = "",
+               limit: int = Query(2000, le=20000)):
+    """Aktuelle Tabelle (mit Suche und Sortierung) als CSV-Datei herunterladen."""
+    try:
+        name, text = store.csv_text(table, search=search, order=order, limit=limit)
+        return Response(
+            content=text, media_type="text/csv; charset=utf-8",
+            headers={"Content-Disposition": f'attachment; filename="{name}.csv"'})
     except DbError as exc:
         return err(exc)
 

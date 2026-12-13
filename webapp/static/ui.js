@@ -46,6 +46,15 @@ function toast(title, text, kind = '') {
   setTimeout(() => box.remove(), kind === 'bad' ? 9000 : 3800);
 }
 
+// Toast mit Knopf, z. B. um ein Versehen rueckgaengig zu machen.
+function toastAktion(title, text, knopfText, aktion, kind = '') {
+  const box = el('div', { class: `toast aktion ${kind}` }, el('b', {}, title), text || '');
+  box.append(el('button', { onclick: () => { box.remove(); aktion(); } }, knopfText));
+  $('#toasts').append(box);
+  setTimeout(() => box.remove(), 15000);
+  return box;
+}
+
 function dbErrorToText(err) {
   const parts = [err.message];
   if (err.hint) parts.push(err.hint);
