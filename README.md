@@ -16,6 +16,7 @@ man die Tabellen im Browser sinnvoll pflegen kann.
 | `Sql/Install_Uni_Schema.sql`, `Sql/Tierpark_Create_Tables.sql` | Fremdmaterial aus der Vorlesung, hat mit der Kantine nichts zu tun |
 | `ERD/` | Entity-Relationship-Diagramm im `.erdplus`-Format (unter https://erdiagram.com o. a. offnen) |
 | `Glossar.tex` / `Glossar.pdf` | Glossar der Begriffe aus dem Datenmodell |
+| `SQL-Pruefbericht.md` | Prüfung der DDL anhand der Testdaten: 20 Befunde mit Belegabfragen, Vorschlaegen und offenen Fragen – nichts davon ist umgesetzt |
 | `webapp/` | FastAPI-Backend + statische Oberflaeche (HTML/CSS/JS, kein Build-Schritt) |
 | `deploy/` | Einsatzskripte fuer Ubuntu: Datenbank anlegen, Oberflaeche als Dauerdienst, Sicherung |
 | `tools/` | Prüfhelfer: lokale Ersatz-Datenbank, SQL-Validierung, API- und Browser-Tests |
@@ -232,3 +233,5 @@ sind sie nicht noetig.
   die Oberflaeche prueft dort nicht, die Datenbank auch nicht.
 * Die Oberflaeche aendert keine Schemata – fuer `CREATE`/`ALTER` die SQL-Konsole
   oder `psql` benutzen.
+* Eine ausfuehrliche Pruefung der DDL samt Belegen, Verbesserungsvorschlaegen und
+  offenen Fachfragen steht in `SQL-Pruefbericht.md`. Umgesetzt ist daraus nichts.
