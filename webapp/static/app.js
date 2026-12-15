@@ -38,7 +38,10 @@ async function loadSchema() {
   window.S_TABLES = S.tables;
   S.candidates = {};
   renderGroups($('#filter').value);
-  const first = DOMAINS[0].tables.find((t) => S.tables[t]) || res.tables[0].name;
+  const vorwahl = (new URLSearchParams(location.search).get('tabelle') || '').toLowerCase();
+  const first = (vorwahl && S.tables[vorwahl])
+    ? vorwahl
+    : (DOMAINS[0].tables.find((t) => S.tables[t]) || res.tables[0].name);
   await selectTable(first);
 }
 

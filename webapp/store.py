@@ -272,6 +272,42 @@ class Store:
     def query(self, sql: str, args=None):
         return self._run(sql, args)
 
+    def transaction(self, fn):
+        """Mehrere Aussagen in einer Transaktion. fn(cursor) liefert das Ergebnis.
+
+        Ein Fehler macht alles rueckgaengig. Die Verbindung wird bei einem
+        Abbruch genau einmal neu aufgebaut, analog zu _run.
+        """
+        with self._lock:
+            for versuch in (1, 2):
+                conn = self.connection()
+                try:
+                    cur = conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor)
+                    try:
+                        result = fn(cur)
+                    except DbError:
+                        self._forget_if_broken(conn)
+                        raise
+                    conn.commit()
+                    return result
+                except psycopg2.Error as exc:
+                    diag = exc.diag
+                    code = diag.sqlstate or ""
+                    broken = conn.closed or code in self._VERBINDUNGS_CODES
+                    if versuch == 1 and broken:
+                        self._forget_if_broken(conn)
+                        continue
+                    self._forget_if_broken(conn)
+                    constraint = diag.constraint_name or ""
+                    detail = (diag.message_detail or "").strip()
+                    raise DbError(
+                        (diag.message_primary or str(exc)).strip(),
+                        code=code,
+                        constraint=constraint,
+                        detail=detail,
+                        hint=error_hint(code, constraint, detail, self._schema),
+                    ) from exc
+
     # ------------------------------------------------------------------
     # Schema-Introspection
     # ------------------------------------------------------------------

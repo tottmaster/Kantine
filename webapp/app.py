@@ -17,6 +17,11 @@ from fastapi import FastAPI, Query, Request
 from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 
+from betrieb import (
+    kassenbild, kochen_setzen, kuechenbild, personalbild, rechnungsbild,
+    speisekarte, tag_einplanen, tagesbild, uebersicht, verkauf_buchen,
+    wochenbild,
+)
 from store import DbError, conn_params, schema_name, store
 
 BASE = pathlib.Path(__file__).resolve().parent
@@ -200,9 +205,79 @@ async def reconnect():
 # ----------------------------------------------------------------------
 # Statische Oberflaeche
 # ----------------------------------------------------------------------
+def _betrieb(fn, *args, **kwargs):
+    try:
+        data = fn(*args, **kwargs)
+        data["ok"] = True
+        return data
+    except DbError as exc:
+        status = 500 if exc.message.startswith("Verbindung") else 400
+        return err(exc, status=status)
+
+
+@app.get("/api/betrieb/uebersicht")
+def api_uebersicht():
+    return _betrieb(uebersicht)
+
+
+@app.get("/api/betrieb/heute")
+def api_heute(filiale: int, datum: str):
+    return _betrieb(tagesbild, filiale, datum)
+
+
+@app.get("/api/betrieb/woche")
+def api_woche(filiale: int, datum: str):
+    return _betrieb(wochenbild, filiale, datum)
+
+
+@app.get("/api/betrieb/karte")
+def api_karte():
+    return _betrieb(speisekarte)
+
+
+@app.get("/api/betrieb/kasse")
+def api_kasse(filiale: int, datum: str):
+    return _betrieb(kassenbild, filiale, datum)
+
+
+@app.get("/api/betrieb/rechnung")
+def api_rechnung(nr: int):
+    return _betrieb(rechnungsbild, nr)
+
+
+@app.get("/api/betrieb/personal")
+def api_personal(filiale: int, datum: str):
+    return _betrieb(personalbild, filiale, datum)
+
+
+@app.get("/api/betrieb/kueche")
+def api_kueche(filiale: int, datum: str):
+    return _betrieb(kuechenbild, filiale, datum)
+
+
+@app.post("/api/betrieb/tag")
+async def api_tag(request: Request):
+    return _betrieb(tag_einplanen, payload(await request.json()))
+
+
+@app.post("/api/betrieb/verkauf")
+async def api_verkauf(request: Request):
+    return _betrieb(verkauf_buchen, payload(await request.json()))
+
+
+@app.post("/api/betrieb/kochen")
+async def api_kochen(request: Request):
+    return _betrieb(kochen_setzen, payload(await request.json()))
+
+
 @app.get("/")
 def index():
     return FileResponse(STATIC / "index.html")
+
+
+@app.get("/betrieb")
+def betrieb_seite():
+    return FileResponse(STATIC / "betrieb.html")
 
 
 app.mount("/static", StaticFiles(directory=str(STATIC)), name="static")

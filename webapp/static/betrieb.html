@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kantine – Betrieb</title>
+<link rel="stylesheet" href="/static/betrieb.css">
+</head>
+<body>
+<header class="kopf">
+  <div class="marke">
+    <span class="zeichen" aria-hidden="true">K</span>
+    <div>
+      <div class="wort">Kantine</div>
+      <div class="unter" id="filialzeile">Betrieb</div>
+    </div>
+  </div>
+  <div class="kontext">
+    <label>Filiale
+      <select id="filiale"></select>
+    </label>
+    <label>Tag
+      <input id="datum" type="date">
+    </label>
+  </div>
+  <div class="kopf-rechts">
+    <span id="dbinfo" class="db">Verbindung wird geprüft …</span>
+    <a class="textlink" href="/">Datenpflege</a>
+  </div>
+</header>
+
+<nav class="reiter" id="reiter">
+  <button type="button" data-sicht="heute">Heute</button>
+  <button type="button" data-sicht="woche">Woche</button>
+  <button type="button" data-sicht="karte">Speisekarte</button>
+  <button type="button" data-sicht="kasse">Kasse</button>
+  <button type="button" data-sicht="kueche">Küche</button>
+  <button type="button" data-sicht="personal">Personal</button>
+</nav>
+
+<main id="main"></main>
+<div class="toasts" id="toasts"></div>
+
+<script src="/static/ui.js"></script>
+<script src="/static/betrieb.js"></script>
+</body>
+</html>
