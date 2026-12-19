@@ -128,6 +128,52 @@ sudo git pull --ff-only
 sudo systemctl restart kantine-webapp
 ```
 
+Der Neustart gehört dazu. Die HTML-Dateien liest der Dienst bei jedem Aufruf von der
+Platte, die Python-Routen kennt er erst seit seinem Start. Nach einem `git pull` ohne
+Neustart kann deshalb schon der neue Knopf **Betrieb** erscheinen, während
+`GET /betrieb` noch mit `{"detail":"Not Found"}` und HTTP 404 antwortet. Dasselbe
+passiert, wenn `webapp-einrichten.sh --starten` erneut läuft, während
+`kantine-webapp` schon aktiv ist: `systemctl enable --now` startet einen laufenden
+Dienst nicht neu.
+
+### Problembehebung: Betrieb liefert 404
+
+Symptom: In der Datenpflege ist der Knopf **Betrieb** sichtbar, der Klick zeigt
+`{"detail":"Not Found"}`, und im Protokoll steht `GET /betrieb` mit HTTP 404.
+
+1. Dienst neu starten und die Seite auf dem Server selbst prüfen:
+
+```bash
+sudo systemctl restart kantine-webapp
+curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8099/betrieb
+```
+
+   Erwartet ist `200`. Danach die Seite im Browser neu laden.
+
+2. Liefert `curl` den Code `000`, hat auf Port 8099 nichts geantwortet. Dann den
+   Dienst und das Protokoll ansehen:
+
+```bash
+sudo systemctl status kantine-webapp --no-pager
+sudo journalctl -u kantine-webapp -n 40 --no-pager
+ss -ltnp | grep 8099
+curl -v http://127.0.0.1:8099/betrieb
+```
+
+   `curl -v` muss `HTTP/1.1 200 OK` und die Seite „Kantine – Betrieb“ zeigen.
+   Steht im Browser danach weiter `{"detail":"Not Found"}`, geht der Browser an
+   eine andere Adresse als dieser `curl`. Dann die Adresse aus der Adresszeile
+   mit `http://<rechner>:8099/betrieb` vergleichen.
+
+3. Fehlt die Route auf der Platte, ist der neue Stand noch nicht im Projektordner:
+
+```bash
+grep -n 'def betrieb_seite' /opt/kantine/webapp/app.py
+```
+
+   Die Zeile `def betrieb_seite():` muss erscheinen. Sonst zuerst
+   `sudo git pull --ff-only`, danach den Dienst neu starten.
+
 Nur wenn der Testbestand neu eingespielt werden soll (das leert alle Tabellen):
 
 ```bash
