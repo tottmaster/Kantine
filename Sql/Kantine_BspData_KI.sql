@@ -216,7 +216,7 @@ INSERT INTO ZUGEHOEREN (SpeisenBezeichnungG, SpeisenBezeichnungM) VALUES
   ('Bratkartoffelpfanne',     'Menü Vegetarisch');
 
 -- Wer bereitet welche Speise an welchem Datum zu (je Angestellter höchstens ein Eintrag, UNIQUE(PersNr))
-INSERT INTO Zubereiten (Datum, SpeisenBezeichnung, PersNr) VALUES
+INSERT INTO ZUBEREITEN (Datum, SpeisenBezeichnung, PersNr) VALUES
   ('2026-12-14', 'Spaghetti Bolognese',     1007),
   ('2026-12-14', 'Hähnchen-Curry mit Reis', 1009),
   ('2026-12-15', 'Rote Linsensuppe',        1010),

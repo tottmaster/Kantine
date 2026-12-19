@@ -247,7 +247,7 @@ CREATE TABLE FESTLEGEN
   FOREIGN KEY (SpeisenBezeichnung) REFERENCES SPEISE(SpeisenBezeichnung)
 );
 
-CREATE TABLE Zubereiten
+CREATE TABLE ZUBEREITEN
 (
   Datum DATE NOT NULL,
   SpeisenBezeichnung VARCHAR(64) NOT NULL,
