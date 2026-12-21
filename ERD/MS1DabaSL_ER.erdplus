@@ -12,7 +12,7 @@
         "data": {
           "label": "Kantinenbetreiber",
           "type": "Regular",
-          "isConnectable": true,
+          "isConnectable": false,
           "isSelected": false
         },
         "measured": {
@@ -34,7 +34,7 @@
           "label": "Name",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -56,7 +56,7 @@
             "Unique": true
           },
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -75,7 +75,7 @@
         "data": {
           "label": "Abteilung",
           "type": "Supertype",
-          "isConnectable": true,
+          "isConnectable": false,
           "isSelected": false
         },
         "measured": {
@@ -105,7 +105,7 @@
             "maxCardinality": "One"
           },
           "isSelected": false,
-          "isConnectable": false
+          "isConnectable": true
         },
         "measured": {
           "width": 100,
@@ -125,7 +125,7 @@
           "label": "Abteilungsname",
           "types": [],
           "isSelected": false,
-          "isConnectable": false
+          "isConnectable": true
         },
         "measured": {
           "width": 100,
@@ -148,7 +148,7 @@
             "Unique": true
           },
           "isSelected": false,
-          "isConnectable": false
+          "isConnectable": true
         },
         "measured": {
           "width": 100,
@@ -171,7 +171,7 @@
             "Optional": true
           },
           "isSelected": false,
-          "isConnectable": false
+          "isConnectable": true
         },
         "measured": {
           "width": 100,
@@ -190,7 +190,7 @@
         "parentId": "ff4d1d04-3a94-45e3-b288-c63340f76cff",
         "data": {
           "label": "Filiale",
-          "isConnectable": true,
+          "isConnectable": false,
           "type": "Regular",
           "parentId": "ff4d1d04-3a94-45e3-b288-c63340f76cff",
           "isSelected": false
@@ -212,7 +212,7 @@
         "parentId": "ff4d1d04-3a94-45e3-b288-c63340f76cff",
         "data": {
           "label": "Verwaltung",
-          "isConnectable": true,
+          "isConnectable": false,
           "type": "Regular",
           "parentId": "ff4d1d04-3a94-45e3-b288-c63340f76cff",
           "isSelected": false
@@ -236,7 +236,7 @@
           "label": "PLZ",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -257,7 +257,7 @@
           "label": "Ort",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -278,7 +278,7 @@
           "label": "Straße",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -299,7 +299,7 @@
           "label": "HausNr",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -320,7 +320,7 @@
           "label": "Anzahl Plätze",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -339,7 +339,7 @@
         "data": {
           "label": "Abteilungsfunktion",
           "type": "Regular",
-          "isConnectable": true,
+          "isConnectable": false,
           "isSelected": false
         },
         "measured": {
@@ -369,7 +369,7 @@
             "maxCardinality": "One"
           },
           "isSelected": false,
-          "isConnectable": false
+          "isConnectable": true
         },
         "measured": {
           "width": 100,
@@ -388,7 +388,7 @@
         "data": {
           "label": "Angestellte",
           "type": "Supertype",
-          "isConnectable": true,
+          "isConnectable": false,
           "isSelected": false
         },
         "measured": {
@@ -412,7 +412,7 @@
             "Unique": true
           },
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -433,7 +433,7 @@
           "label": "Name",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -454,7 +454,7 @@
           "label": "Vorname",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -475,7 +475,7 @@
           "label": "Geschlecht",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -496,7 +496,7 @@
           "label": "EinstellungsDatum",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -519,7 +519,7 @@
             "Optional": true
           },
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -548,7 +548,7 @@
             "maxCardinality": "One"
           },
           "isSelected": false,
-          "isConnectable": false
+          "isConnectable": true
         },
         "measured": {
           "width": 100,
@@ -566,7 +566,7 @@
         "data": {
           "label": "Zutaten",
           "type": "Regular",
-          "isConnectable": true,
+          "isConnectable": false,
           "isSelected": false
         },
         "measured": {
@@ -590,7 +590,7 @@
             "Unique": true
           },
           "isSelected": false,
-          "isConnectable": false
+          "isConnectable": true
         },
         "measured": {
           "width": 100,
@@ -610,7 +610,7 @@
           "label": "Beschreibungstext",
           "types": [],
           "isSelected": false,
-          "isConnectable": false
+          "isConnectable": true
         },
         "measured": {
           "width": 100,
@@ -632,7 +632,7 @@
             "Optional": true
           },
           "isSelected": false,
-          "isConnectable": false
+          "isConnectable": true
         },
         "measured": {
           "width": 100,
@@ -650,7 +650,7 @@
         "data": {
           "label": "Kategorie",
           "type": "Supertype",
-          "isConnectable": true,
+          "isConnectable": false,
           "isSelected": false
         },
         "measured": {
@@ -669,7 +669,7 @@
         "data": {
           "label": "Speise",
           "type": "Supertype",
-          "isConnectable": true,
+          "isConnectable": false,
           "isSelected": false,
           "supertypeDefinition": "Disjointed"
         },
@@ -689,7 +689,7 @@
         "data": {
           "label": "Verfügbarkeit",
           "type": "Regular",
-          "isConnectable": true,
+          "isConnectable": false,
           "isSelected": false
         },
         "measured": {
@@ -711,7 +711,7 @@
           "label": "AbwesnheitsGrund",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -740,7 +740,7 @@
             "maxCardinality": "One"
           },
           "isSelected": false,
-          "isConnectable": false
+          "isConnectable": true
         },
         "measured": {
           "width": 100,
@@ -761,7 +761,7 @@
           "label": "Beschreibung für Zubereitung",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -782,7 +782,7 @@
           "label": "Zubereitungszeit",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -805,7 +805,7 @@
             "Unique": true
           },
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -828,7 +828,7 @@
             "Optional": true
           },
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -847,7 +847,7 @@
         "parentId": "8d0af287-d355-448c-9a2a-55aeeeea9e67",
         "data": {
           "label": "Menü",
-          "isConnectable": true,
+          "isConnectable": false,
           "type": "Regular",
           "parentId": "8d0af287-d355-448c-9a2a-55aeeeea9e67",
           "isSelected": false
@@ -869,7 +869,7 @@
         "parentId": "8d0af287-d355-448c-9a2a-55aeeeea9e67",
         "data": {
           "label": "Gericht",
-          "isConnectable": true,
+          "isConnectable": false,
           "type": "Regular",
           "parentId": "8d0af287-d355-448c-9a2a-55aeeeea9e67",
           "isSelected": false
@@ -893,7 +893,7 @@
           "label": "Beschreibung für Zubereitung",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -914,7 +914,7 @@
           "label": "ZubereitungsZeit",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -943,7 +943,7 @@
             "maxCardinality": "One"
           },
           "isSelected": false,
-          "isConnectable": false
+          "isConnectable": true
         },
         "measured": {
           "width": 100,
@@ -972,7 +972,7 @@
             "maxCardinality": "Many"
           },
           "isSelected": false,
-          "isConnectable": false
+          "isConnectable": true
         },
         "measured": {
           "width": 100,
@@ -1001,7 +1001,7 @@
             "maxCardinality": "Many"
           },
           "isSelected": false,
-          "isConnectable": false
+          "isConnectable": true
         },
         "measured": {
           "width": 100,
@@ -1022,7 +1022,7 @@
           "label": "Verkaufspreis",
           "types": [],
           "isSelected": false,
-          "isConnectable": false
+          "isConnectable": true
         },
         "measured": {
           "width": 100,
@@ -1045,7 +1045,7 @@
             "Unique": true
           },
           "isSelected": false,
-          "isConnectable": false
+          "isConnectable": true
         },
         "measured": {
           "width": 100,
@@ -1066,7 +1066,7 @@
           "label": "SpeisenBeschreibung",
           "types": [],
           "isSelected": false,
-          "isConnectable": false
+          "isConnectable": true
         },
         "measured": {
           "width": 100,
@@ -1085,7 +1085,7 @@
         "data": {
           "label": "Rechnung",
           "type": "Regular",
-          "isConnectable": true,
+          "isConnectable": false,
           "isSelected": false
         },
         "measured": {
@@ -1107,7 +1107,7 @@
           "label": "Rechnungsbetrag",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -1129,7 +1129,7 @@
             "Unique": true
           },
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -1149,7 +1149,7 @@
           "label": "Datum",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -1170,7 +1170,7 @@
           "label": "Ort",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -1191,7 +1191,7 @@
           "label": "Zahlart",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -1210,7 +1210,7 @@
         "data": {
           "label": "MwSt",
           "type": "Regular",
-          "isConnectable": true,
+          "isConnectable": false,
           "isSelected": false
         },
         "measured": {
@@ -1230,7 +1230,7 @@
         "data": {
           "label": "Rechnungsposition",
           "type": "Weak",
-          "isConnectable": true,
+          "isConnectable": false,
           "isSelected": false
         },
         "measured": {
@@ -1260,7 +1260,7 @@
             "maxCardinality": "Many"
           },
           "isSelected": false,
-          "isConnectable": false,
+          "isConnectable": true,
           "isIdentifying": true
         },
         "measured": {
@@ -1285,7 +1285,7 @@
             "Partially Unique": true
           },
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -1314,7 +1314,7 @@
             "maxCardinality": "Many"
           },
           "isSelected": false,
-          "isConnectable": false
+          "isConnectable": true
         },
         "measured": {
           "width": 100,
@@ -1334,7 +1334,7 @@
           "label": "Anzahl Identischer Speisen",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -1355,7 +1355,7 @@
           "label": "Bruttopreis",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -1376,7 +1376,7 @@
           "label": "Steuersatz",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -1397,7 +1397,7 @@
           "label": "Startdatum",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -1420,7 +1420,7 @@
             "Optional": true
           },
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -1449,7 +1449,7 @@
             "maxCardinality": "Many"
           },
           "isSelected": false,
-          "isConnectable": false
+          "isConnectable": true
         },
         "measured": {
           "width": 100,
@@ -1477,7 +1477,7 @@
             "maxCardinality": "One"
           },
           "isSelected": false,
-          "isConnectable": false
+          "isConnectable": true
         },
         "measured": {
           "width": 100,
@@ -1498,7 +1498,7 @@
           "label": "Datum",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -1519,7 +1519,7 @@
           "label": "StartAbwesend",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -1542,7 +1542,7 @@
             "Optional": true
           },
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -1579,7 +1579,7 @@
           "isSelfReferencing": true,
           "isIdentifying": false,
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -1598,7 +1598,7 @@
         "data": {
           "label": "Wochentag",
           "type": "Regular",
-          "isConnectable": true,
+          "isConnectable": false,
           "isSelected": false
         },
         "measured": {
@@ -1622,7 +1622,7 @@
             "Unique": true
           },
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -1645,7 +1645,7 @@
             "Unique": true
           },
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -1667,7 +1667,7 @@
             "Unique": true
           },
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -1686,7 +1686,7 @@
         "data": {
           "label": "Musterspeiseplan",
           "type": "Regular",
-          "isConnectable": true,
+          "isConnectable": false,
           "isSelected": false
         },
         "measured": {
@@ -1716,7 +1716,7 @@
             "maxCardinality": "Many"
           },
           "isSelected": false,
-          "isConnectable": false
+          "isConnectable": true
         },
         "measured": {
           "width": 100,
@@ -1737,7 +1737,7 @@
           "label": "Kalenderwoche",
           "types": [],
           "isSelected": false,
-          "isConnectable": false
+          "isConnectable": true
         },
         "measured": {
           "width": 100,
@@ -1756,7 +1756,7 @@
         "data": {
           "label": "SpeiseplanElement",
           "type": "Regular",
-          "isConnectable": true,
+          "isConnectable": false,
           "isSelected": false
         },
         "measured": {
@@ -1786,7 +1786,7 @@
             "maxCardinality": "Many"
           },
           "isSelected": false,
-          "isConnectable": false
+          "isConnectable": true
         },
         "measured": {
           "width": 100,
@@ -1815,7 +1815,7 @@
             "maxCardinality": "Many"
           },
           "isSelected": false,
-          "isConnectable": false
+          "isConnectable": true
         },
         "measured": {
           "width": 100,
@@ -1838,7 +1838,7 @@
             "Unique": true
           },
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -1859,7 +1859,7 @@
           "label": "MuSPBeschreibung",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -1880,7 +1880,7 @@
           "label": "Portionen",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -1901,7 +1901,7 @@
           "label": "Datum",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -1924,7 +1924,7 @@
             "Unique": true
           },
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -1947,7 +1947,7 @@
             "Unique": true
           },
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -1976,7 +1976,7 @@
             "maxCardinality": "Many"
           },
           "isSelected": false,
-          "isConnectable": false
+          "isConnectable": true
         },
         "measured": {
           "width": 100,
@@ -1997,7 +1997,7 @@
           "label": "Menge pro Portion",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -2026,7 +2026,7 @@
             "maxCardinality": "Many"
           },
           "isSelected": false,
-          "isConnectable": false
+          "isConnectable": true
         },
         "measured": {
           "width": 100,
@@ -2047,7 +2047,7 @@
           "label": "Wochentag",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -2076,7 +2076,7 @@
             "maxCardinality": "One"
           },
           "isSelected": false,
-          "isConnectable": false
+          "isConnectable": true
         },
         "measured": {
           "width": 100,
@@ -2097,7 +2097,7 @@
           "label": "FunktionsBeschreibung",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -2110,8 +2110,8 @@
         "id": "4401ed20-35fd-4cb1-ad32-f96bb7d1d820",
         "type": "Relationship",
         "position": {
-          "x": -187.24698048167122,
-          "y": 660.0532786499655
+          "x": -106.70556064565224,
+          "y": 690.1296801398138
         },
         "data": {
           "label": "ausgestelltIn",
@@ -2126,7 +2126,7 @@
             "maxCardinality": "One"
           },
           "isSelected": false,
-          "isConnectable": false
+          "isConnectable": true
         },
         "measured": {
           "width": 100,
@@ -2145,7 +2145,7 @@
         "data": {
           "label": "Qualifikation",
           "type": "Regular",
-          "isConnectable": true,
+          "isConnectable": false,
           "isSelected": false
         },
         "measured": {
@@ -2169,7 +2169,7 @@
             "Unique": true
           },
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -2189,7 +2189,7 @@
           "label": "Name",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -2210,7 +2210,7 @@
           "label": "Beschreibung",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -2238,7 +2238,8 @@
             "minCardinality": "Optional",
             "maxCardinality": "Many"
           },
-          "isSelected": false
+          "isSelected": false,
+          "isConnectable": true
         },
         "measured": {
           "width": 100,
@@ -3245,9 +3246,9 @@
       }
     ],
     "viewport": {
-      "x": 411.76917316662525,
-      "y": 519.0239558518183,
-      "zoom": 0.5
+      "x": 373.53225562116654,
+      "y": 711.935195693119,
+      "zoom": 0.5187099682828048
     }
   },
   "name": "MS1DabaSL(4)",
@@ -3264,5 +3265,5 @@
     "id": 520559
   },
   "id": 774273,
-  "updatedAtTimestamp": 1797840603
+  "updatedAtTimestamp": 1797842928
 }
