@@ -1,6 +1,6 @@
 CREATE TABLE KANTINENBETREIBER
 (
-  Name VARCHAR(30) NOT NULL,
+  BetreiberName VARCHAR(30) NOT NULL,
   UmsatzSteuerID CHAR(11) NOT NULL,
   PRIMARY KEY (UmsatzSteuerID)
 );
@@ -8,7 +8,7 @@ CREATE TABLE KANTINENBETREIBER
 CREATE TABLE ANGESTELLTE
 (
   PersNr INT NOT NULL,
-  Name VARCHAR(30) NOT NULL,
+  Nachname VARCHAR(30) NOT NULL,
   Vorname VARCHAR(30) NOT NULL,
   Geschlecht CHAR(1) NOT NULL,
   EinstellungsDatum DATE NOT NULL,
@@ -25,11 +25,13 @@ CREATE TABLE ABTEILUNG
   PersNr INT NOT NULL,
   UmsatzSteuerID CHAR(11) NOT NULL,
   PRIMARY KEY (Abteilungskennung),
-  FOREIGN KEY (PersNr) REFERENCES ANGESTELLTE(PersNr),
+  FOREIGN KEY (PersNr) REFERENCES ANGESTELLTE(PersNr)
+    DEFERRABLE INITIALLY DEFERRED,
   FOREIGN KEY (UmsatzSteuerID) REFERENCES KANTINENBETREIBER(UmsatzSteuerID)
 );
 
-ALTER TABLE ANGESTELLTE ADD FOREIGN KEY (Abteilungskennung) REFERENCES ABTEILUNG(Abteilungskennung);
+ALTER TABLE ANGESTELLTE ADD FOREIGN KEY (Abteilungskennung) REFERENCES ABTEILUNG(Abteilungskennung)
+    DEFERRABLE INITIALLY DEFERRED;
 
 
 CREATE TABLE FILIALE
@@ -37,7 +39,7 @@ CREATE TABLE FILIALE
   PLZ CHAR(5) NOT NULL,
   Ort VARCHAR(30) NOT NULL,
   Strasse VARCHAR(30) NOT NULL,
-  HausNr VARCHAR(4) NOT NULL,
+  HausNr VARCHAR(5) NOT NULL,
   Anzahl_Plaetze INT NOT NULL,
   Abteilungskennung INT NOT NULL,
   PRIMARY KEY (Abteilungskennung),
@@ -64,7 +66,7 @@ CREATE TABLE ZUTATEN
 (
   Zutaten_ID INT NOT NULL,
   Beschreibungstext VARCHAR(512) NOT NULL,
-  Einkaufspreis FLOAT,
+  Einkaufspreis NUMERIC (18,2),
   Beschreibung_fuer_Zubereitung VARCHAR(512) NOT NULL,
   Zubereitungszeit VARCHAR(30) NOT NULL,
   PRIMARY KEY (Zutaten_ID)
@@ -88,12 +90,12 @@ CREATE TABLE MWST
 
 CREATE TABLE RECHNUNG
 (
-  Rechnungsbetrag FLOAT NOT NULL,
+  Rechnungsbetrag NUMERIC (18,2) NOT NULL,
   RechnungsNr INT NOT NULL,
   Datum DATE NOT NULL,
   Ort VARCHAR(30) NOT NULL,
   Zahlart VARCHAR(30) NOT NULL,
-  MwST_ID INT NOT NULL,
+  MwST_ID INT,
   Abteilungskennung INT NOT NULL,
   PRIMARY KEY (RechnungsNr),
   FOREIGN KEY (MwST_ID) REFERENCES MWST(MwST_ID),
@@ -104,7 +106,7 @@ CREATE TABLE RECHNUNGSPOSITION
 (
   Positionsnummer INT NOT NULL,
   Anzahl_Identischer_Speisen INT NOT NULL,
-  Bruttopreis FLOAT NOT NULL,
+  Bruttopreis NUMERIC (18,2) NOT NULL,
   RechnungsNr INT NOT NULL,
   PRIMARY KEY (Positionsnummer, RechnungsNr),
   FOREIGN KEY (RechnungsNr) REFERENCES RECHNUNG(RechnungsNr)
@@ -112,7 +114,7 @@ CREATE TABLE RECHNUNGSPOSITION
 
 CREATE TABLE SPEISE
 (
-  Verkaufspreis FLOAT NOT NULL,
+  Verkaufspreis NUMERIC (18,2) NOT NULL,
   SpeisenBezeichnung VARCHAR(64) NOT NULL,
   SpeisenBeschreibung VARCHAR(512) NOT NULL,
   Positionsnummer INT NOT NULL,
@@ -123,7 +125,7 @@ CREATE TABLE SPEISE
 
 CREATE TABLE VERFUEGBARKEIT
 (
-  AbwesnheitsGrund VARCHAR(512) NOT NULL,
+  AbwesenheitsGrund VARCHAR(512) NOT NULL,
   StartAbwesend DATE NOT NULL,
   EndeAbwesend DATE,
   Plan_ID INT NOT NULL,
@@ -174,7 +176,7 @@ CREATE TABLE SPEISEPLANELEMENT
 CREATE TABLE QUALIFIKATION
 (
   ZertifikatsNr INT NOT NULL,
-  Name VARCHAR(30) NOT NULL,
+  QualifikationsName VARCHAR(30) NOT NULL,
   Beschreibung VARCHAR(256) NOT NULL,
   PersNr INT NOT NULL,
   PRIMARY KEY (ZertifikatsNr),
@@ -184,7 +186,7 @@ CREATE TABLE QUALIFIKATION
 CREATE TABLE BESTEHEN_AUS
 (
   Menge_pro_Portion INT NOT NULL,
-  SpeisenBezeichnung VARCHAR(30) NOT NULL,
+  SpeisenBezeichnung VARCHAR(64) NOT NULL,
   Zutaten_ID INT NOT NULL,
   PRIMARY KEY (SpeisenBezeichnung, Zutaten_ID),
   FOREIGN KEY (SpeisenBezeichnung) REFERENCES GERICHT(SpeisenBezeichnung),
@@ -254,5 +256,5 @@ CREATE TABLE ZUBEREITEN
   PersNr INT NOT NULL,
   FOREIGN KEY (SpeisenBezeichnung) REFERENCES SPEISE(SpeisenBezeichnung),
   FOREIGN KEY (PersNr) REFERENCES ANGESTELLTE(PersNr),
-  UNIQUE (PersNr)
+  PRIMARY KEY (SpeisenBezeichnung, PersNr)
 );

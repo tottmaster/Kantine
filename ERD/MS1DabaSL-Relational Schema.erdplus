@@ -15,7 +15,7 @@
           "columns": [
             {
               "id": "10e83060-3811-4fa1-b916-ad0fad8f8c1b",
-              "name": "Name",
+              "name": "BetreiberName",
               "type": "VARCHAR(n)",
               "isPrimaryKey": false,
               "size": "30"
@@ -162,7 +162,7 @@
               "name": "HausNr",
               "type": "VARCHAR(n)",
               "isPrimaryKey": false,
-              "size": "4"
+              "size": "5"
             },
             {
               "id": "9b9233cb-6762-4fe1-a8a1-2a018375af5b",
@@ -315,7 +315,7 @@
             },
             {
               "id": "2888e866-a6b6-402b-81b1-76901c57cbe3",
-              "name": "Name",
+              "name": "Nachname",
               "type": "VARCHAR(n)",
               "isPrimaryKey": false,
               "size": "30"
@@ -404,13 +404,14 @@
             {
               "id": "948bc80d-4b64-47b4-b6a4-4abbcbca840e",
               "name": "Einkaufspreis",
-              "type": "FLOAT",
+              "type": "NUMERIC(p s)",
               "isPrimaryKey": false,
-              "isOptional": true
+              "isOptional": true,
+              "size": "(18 2)"
             },
             {
               "id": "cb824ce1-b77c-493b-9f02-2523ecadbbcb",
-              "name": "Beschreibung für Zubereitung",
+              "name": "Beschreibung_fuer_Zubereitung",
               "type": "VARCHAR(n)",
               "isPrimaryKey": false,
               "size": "512"
@@ -428,7 +429,7 @@
         },
         "measured": {
           "width": 240,
-          "height": 166
+          "height": 165
         },
         "selected": false,
         "dragging": false
@@ -485,8 +486,9 @@
             {
               "id": "447dbe2d-ba29-4b2f-9712-a52d785419fb",
               "name": "Verkaufspreis",
-              "type": "FLOAT",
-              "isPrimaryKey": false
+              "type": "NUMERIC(p s)",
+              "isPrimaryKey": false,
+              "size": "(18 2)"
             },
             {
               "id": "499a198e-f327-4a85-911c-e753568b3700",
@@ -504,12 +506,12 @@
               "size": "512"
             },
             {
-              "id": "ea66b1db-1dee-4356-884e-22856a38ea2b",
+              "id": "fk_819a502c-fc1e-4348-a27f-ac3dbff6251b",
               "name": "fk_RECHNUNGSPOSITION",
               "type": "None",
               "isForeignKey": true,
               "foreignKeyProps": {
-                "foreignKeyGroupId": "722c50ce-ed8f-4e60-aa2b-047bcf9b8df8",
+                "foreignKeyGroupId": "8e7d992f-0d6d-4371-9cd8-fbaadd2be838",
                 "sourceTableId": "1a97a085-1024-4866-bb37-96acf27aa9d7",
                 "columns": [
                   {
@@ -523,8 +525,7 @@
                     "type": "INT"
                   }
                 ]
-              },
-              "isOptional": true
+              }
             }
           ],
           "numberOfGroups": 0,
@@ -532,7 +533,7 @@
         },
         "measured": {
           "width": 240,
-          "height": 142
+          "height": 141
         },
         "selected": false,
         "dragging": false
@@ -545,12 +546,12 @@
           "y": 861.1663499160447
         },
         "data": {
-          "label": "VERFüGBARKEIT",
+          "label": "VERFEUGBARKEIT",
           "isConnectable": false,
           "columns": [
             {
               "id": "500d3af0-f85b-4ab7-8eba-552374f29a15",
-              "name": "AbwesnheitsGrund",
+              "name": "AbwesenheitsGrund",
               "type": "VARCHAR(n)",
               "isPrimaryKey": false,
               "size": "512"
@@ -612,7 +613,7 @@
           "y": -226.36303922409314
         },
         "data": {
-          "label": "MENü",
+          "label": "MENUE",
           "isConnectable": false,
           "columns": [
             {
@@ -659,7 +660,7 @@
           "columns": [
             {
               "id": "86c866da-7b97-4df8-8915-fda8a467ba1a",
-              "name": "Beschreibung für Zubereitung",
+              "name": "Beschreibung_fuer_Zubereitung",
               "type": "VARCHAR(n)",
               "isPrimaryKey": false,
               "size": "512"
@@ -735,8 +736,10 @@
             {
               "id": "a82d2c3d-4d8d-4629-9144-c34b7c7dc66b",
               "name": "Rechnungsbetrag",
-              "type": "FLOAT",
-              "isPrimaryKey": false
+              "type": "NUMERIC(p s)",
+              "isPrimaryKey": false,
+              "isOptional": false,
+              "size": "(18 2)"
             },
             {
               "id": "76edeb15-d85b-4a9a-9669-f679bb93ffff",
@@ -749,21 +752,24 @@
               "id": "bd77fab9-a128-4efe-8802-1ebcfc3bd2d5",
               "name": "Datum",
               "type": "DATE",
-              "isPrimaryKey": false
+              "isPrimaryKey": false,
+              "isOptional": false
             },
             {
               "id": "17c9a966-c583-4b16-b287-ecbe8bd82a25",
               "name": "Ort",
               "type": "VARCHAR(n)",
               "isPrimaryKey": false,
-              "size": "30"
+              "size": "30",
+              "isOptional": false
             },
             {
               "id": "c48a8552-dfe3-4365-8ecc-ae2834369f9e",
               "name": "Zahlart",
               "type": "VARCHAR(n)",
               "isPrimaryKey": false,
-              "size": "30"
+              "size": "30",
+              "isOptional": false
             },
             {
               "id": "19136124-ab5a-42d7-ab3c-0009bfaa605e",
@@ -798,7 +804,8 @@
                     "type": "INT"
                   }
                 ]
-              }
+              },
+              "isOptional": false
             }
           ],
           "numberOfGroups": 0,
@@ -886,16 +893,17 @@
             {
               "id": "9f8f4142-296f-4a1a-b898-c5821c1be91c",
               "name": "Bruttopreis",
-              "type": "FLOAT",
-              "isPrimaryKey": false
+              "type": "NUMERIC(p s)",
+              "isPrimaryKey": false,
+              "size": "(18 2)"
             },
             {
-              "id": "1e1c85e8-2f1a-4d07-9f39-f9dffdba01d4",
+              "id": "fk_fe0aabaa-d404-4fe8-9909-34b580e95b43",
               "name": "fk_RECHNUNG",
               "type": "None",
               "isForeignKey": true,
               "foreignKeyProps": {
-                "foreignKeyGroupId": "c676ed26-9d8e-4353-bf32-987228a839da",
+                "foreignKeyGroupId": "8d612e1d-ab2e-4163-9183-d9367d070748",
                 "sourceTableId": "cfaa656d-c81a-4f2f-a28c-341f7791c7e5",
                 "columns": [
                   {
@@ -915,7 +923,7 @@
         },
         "measured": {
           "width": 240,
-          "height": 142
+          "height": 141
         },
         "selected": false,
         "dragging": false
@@ -1047,7 +1055,7 @@
             },
             {
               "id": "5a8a91d9-8ff8-44eb-862d-24dc05ed8296",
-              "name": "Name",
+              "name": "QualifikationsName",
               "type": "VARCHAR(n)",
               "isPrimaryKey": false,
               "size": "30"
@@ -1083,7 +1091,7 @@
         },
         "measured": {
           "width": 240,
-          "height": 126
+          "height": 125
         },
         "selected": false,
         "dragging": false
@@ -1163,7 +1171,7 @@
           "y": -533.4096416044474
         },
         "data": {
-          "label": "ZUGEHöREN",
+          "label": "ZUGEHOEREN",
           "isConnectable": false,
           "columns": [
             {
@@ -1469,8 +1477,8 @@
         "id": "388c5e86-13b6-4ab6-90ae-a78cad101fb5",
         "type": "Table",
         "position": {
-          "x": 387.0992515536534,
-          "y": -65.22542100106989
+          "x": 421.63281997869717,
+          "y": -139.74522654984855
         },
         "data": {
           "label": "FESTLEGEN",
@@ -1749,34 +1757,6 @@
         }
       },
       {
-        "id": "1a97a085-1024-4866-bb37-96acf27aa9d7->8d0af287-d355-448c-9a2a-55aeeeea9e67_722c50ce-ed8f-4e60-aa2b-047bcf9b8df8",
-        "type": "Relational",
-        "source": "1a97a085-1024-4866-bb37-96acf27aa9d7",
-        "targetHandle": "foreign-key-handle-722c50ce-ed8f-4e60-aa2b-047bcf9b8df8",
-        "target": "8d0af287-d355-448c-9a2a-55aeeeea9e67",
-        "markerStart": {
-          "type": "arrow"
-        },
-        "data": {
-          "foreignKeyProps": {
-            "foreignKeyGroupId": "722c50ce-ed8f-4e60-aa2b-047bcf9b8df8",
-            "sourceTableId": "1a97a085-1024-4866-bb37-96acf27aa9d7",
-            "columns": [
-              {
-                "id": "fk_1c3c1705-5c7c-4380-8227-679ad01c687f",
-                "name": "Positionsnummer",
-                "type": "INT"
-              },
-              {
-                "id": "fk_fk_76edeb15-d85b-4a9a-9669-f679bb93ffff",
-                "name": "RechnungsNr",
-                "type": "INT"
-              }
-            ]
-          }
-        }
-      },
-      {
         "id": "2c3fb5b3-21ac-46ae-a24b-71ced5ac6d85->e538bd1b-6b2c-488d-9094-234c47ae41f2_2bdfd2d9-0b8e-4419-9552-acafde7f924e",
         "type": "Relational",
         "source": "2c3fb5b3-21ac-46ae-a24b-71ced5ac6d85",
@@ -1885,29 +1865,6 @@
               {
                 "id": "fk_e5bb76a1-6faa-4067-a6e6-8f6570d629cf",
                 "name": "MwST_ID",
-                "type": "INT"
-              }
-            ]
-          }
-        }
-      },
-      {
-        "id": "cfaa656d-c81a-4f2f-a28c-341f7791c7e5->1a97a085-1024-4866-bb37-96acf27aa9d7_c676ed26-9d8e-4353-bf32-987228a839da",
-        "type": "Relational",
-        "source": "cfaa656d-c81a-4f2f-a28c-341f7791c7e5",
-        "targetHandle": "foreign-key-handle-c676ed26-9d8e-4353-bf32-987228a839da",
-        "target": "1a97a085-1024-4866-bb37-96acf27aa9d7",
-        "markerStart": {
-          "type": "arrow"
-        },
-        "data": {
-          "foreignKeyProps": {
-            "foreignKeyGroupId": "c676ed26-9d8e-4353-bf32-987228a839da",
-            "sourceTableId": "cfaa656d-c81a-4f2f-a28c-341f7791c7e5",
-            "columns": [
-              {
-                "id": "fk_76edeb15-d85b-4a9a-9669-f679bb93ffff",
-                "name": "RechnungsNr",
                 "type": "INT"
               }
             ]
@@ -2330,11 +2287,62 @@
             ]
           }
         }
+      },
+      {
+        "id": "cfaa656d-c81a-4f2f-a28c-341f7791c7e5->1a97a085-1024-4866-bb37-96acf27aa9d7_8d612e1d-ab2e-4163-9183-d9367d070748",
+        "type": "Relational",
+        "source": "cfaa656d-c81a-4f2f-a28c-341f7791c7e5",
+        "targetHandle": "foreign-key-handle-8d612e1d-ab2e-4163-9183-d9367d070748",
+        "target": "1a97a085-1024-4866-bb37-96acf27aa9d7",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "8d612e1d-ab2e-4163-9183-d9367d070748",
+            "sourceTableId": "cfaa656d-c81a-4f2f-a28c-341f7791c7e5",
+            "columns": [
+              {
+                "id": "fk_76edeb15-d85b-4a9a-9669-f679bb93ffff",
+                "name": "RechnungsNr",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "1a97a085-1024-4866-bb37-96acf27aa9d7->8d0af287-d355-448c-9a2a-55aeeeea9e67_8e7d992f-0d6d-4371-9cd8-fbaadd2be838",
+        "type": "Relational",
+        "source": "1a97a085-1024-4866-bb37-96acf27aa9d7",
+        "targetHandle": "foreign-key-handle-8e7d992f-0d6d-4371-9cd8-fbaadd2be838",
+        "target": "8d0af287-d355-448c-9a2a-55aeeeea9e67",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "8e7d992f-0d6d-4371-9cd8-fbaadd2be838",
+            "sourceTableId": "1a97a085-1024-4866-bb37-96acf27aa9d7",
+            "columns": [
+              {
+                "id": "fk_1c3c1705-5c7c-4380-8227-679ad01c687f",
+                "name": "Positionsnummer",
+                "type": "INT"
+              },
+              {
+                "id": "fk_fk_76edeb15-d85b-4a9a-9669-f679bb93ffff",
+                "name": "RechnungsNr",
+                "type": "INT"
+              }
+            ]
+          }
+        }
       }
     ],
     "viewport": {
-      "x": 135.79058520672004,
-      "y": 1034.4850313867855,
+      "x": 173.37331992073655,
+      "y": 43.69338213796209,
       "zoom": 0.5
     }
   },
@@ -2352,5 +2360,5 @@
     "id": 520559
   },
   "id": 774866,
-  "updatedAtTimestamp": 1797842929
+  "updatedAtTimestamp": 1797858871
 }

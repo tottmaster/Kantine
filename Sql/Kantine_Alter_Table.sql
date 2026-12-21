@@ -20,7 +20,7 @@ ALTER TABLE MWST
 
 ALTER TABLE RECHNUNGSPOSITION
   ADD CONSTRAINT chk_Anzahl_Identischer_Speisen
-  CHECK (Anzahl_Identischer_Speisen >= 0);
+  CHECK (Anzahl_Identischer_Speisen > 0);
 
 ALTER TABLE VERFUEGBARKEIT
   ADD CONSTRAINT chk_EndeAbwesend
@@ -30,8 +30,14 @@ ALTER TABLE BESTEHEN_AUS
   ADD CONSTRAINT chk_Menge_pro_Portion
   CHECK (Menge_pro_Portion >= 0);
 
-
 ALTER TABLE ZUGEORDNET
   ADD CONSTRAINT chk_Kalenderwoche
-  CHECK (Kalenderwoche > 0);
+  CHECK (Kalenderwoche BETWEEN 1 AND 53);
 
+ALTER TABLE FESTLEGEN
+  ADD CONSTRAINT chk_Wochentag
+  CHECK (Wochentag in ('Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag'));
+
+ALTER TABLE WOCHENTAG
+  ADD CONSTRAINT chk_WochentagInTable
+  CHECK (WochentagName in ('Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag'));
